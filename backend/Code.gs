@@ -14,7 +14,7 @@ const VERSION = 5;
 const BACKUP_KEEP = 12;     // backup mensili conservati su Drive
 const ARCHIVE_DAYS = 365;   // pratiche chiuse da più di un anno vanno nello Storico
 const TOMBSTONE_DAYS = 45; // righe eliminate tenute per avvisare i dispositivi, poi tolte
-const SHEET_ID = ''; // vuoto = il foglio collegato o, se lo script è separato, "FiberTeam – Database" cercato su Drive
+const SHEET_ID = '1No2TfqW-ZhyFhbS1rrZ79EJlksufo42DiQy754ISfBA'; // vuoto = il foglio collegato o, se lo script è separato, "FiberTeam – Database" cercato su Drive
 const SESSION_DAYS = 90;
 
 let SS_ = null;
