@@ -343,7 +343,9 @@ const startMin=p=>{const t=(p.ora&&/^\d{1,2}:\d{2}/.test(p.ora)?p.ora:(F.find(x=
 const prCmp=(a,b)=>(a.data||'').localeCompare(b.data||'')||(!!a.offline-!!b.offline)||startMin(a)-startMin(b)||(a.ordine||'').localeCompare(b.ordine||'');
 let COMM=[],COMMC={};
 const CPAL=['#2563eb','#9333ea','#0891b2','#ea580c','#db2777','#65a30d','#ca8a04','#dc2626','#0f1f4b','#475569'];
-function loadComm(){const l=(S.cfgMap.get('committenti')||{}).lista||[];COMM=l.map(x=>x.nome).filter(Boolean);COMMC=Object.fromEntries(l.map(x=>[x.nome,x.colore||'#64748b']))}
+function loadComm(){const l=(S.cfgMap.get('committenti')||{}).lista||[],old=JSON.stringify([COMM,COMMC]);COMM=l.map(x=>x.nome).filter(Boolean);COMMC=Object.fromEntries(l.map(x=>[x.nome,x.colore||'#64748b']));
+  if(old===JSON.stringify([COMM,COMMC])||S.state!=='ok'||S.gate)return;
+  if(S.view==='nuova'||S.modal){document.querySelectorAll('select.csel').forEach(sel=>{const v=sel.value,ph=sel.querySelector('option[value=""]')?.textContent;sel.innerHTML=commOpts(v,ph)})}else setTimeout(render,0)}
 const ccol=c=>COMMC[c]||'var(--neu)';
 const commOpts=(sel,ph)=>`<option value="">${ph||'Scegli il committente…'}</option>${COMM.map(c=>`<option value="${esc(c)}" ${sel===c?'selected':''}>${esc(c)}</option>`).join('')}${sel&&!COMM.includes(sel)?`<option value="${esc(sel)}" selected>${esc(sel)}</option>`:''}`;
 const noComm=()=>COMM.length?'':`<p class="note" style="color:var(--wait)">Non ci sono ancora committenti. ${S.boss?'Aggiungili in <b>Impostazioni → Committenti</b>.':'Chiedi all\'amministratore di aggiungerli.'}</p>`;
