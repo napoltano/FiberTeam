@@ -6,7 +6,7 @@
 <title>FiberTeam</title>
 <meta name="theme-color" content="#0c3b35">
 <link rel="manifest" href="manifest.webmanifest">
-<script src="config.js?v=3"></script>
+<script src="config.js?v=4"></script>
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -156,7 +156,7 @@ body.auth #netbar{display:none}
 .lowbox>b{display:flex;align-items:center;gap:8px;color:var(--ko);margin-inline-end:6px}
 .lowi{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:6px 10px;cursor:pointer;font-weight:600}
 .lowi span{color:var(--ko)}.prod.low{border-color:color-mix(in srgb,var(--ko) 55%,transparent)}
-#lock{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:20px;background:radial-gradient(1100px 620px at 8% -12%,rgba(14,165,233,.38),transparent 62%),radial-gradient(900px 620px at 112% 112%,rgba(99,102,241,.34),transparent 62%),var(--bg)}
+#lock{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:20px;background:radial-gradient(1100px 620px at 8% -12%,rgba(20,184,166,.34),transparent 62%),radial-gradient(900px 620px at 112% 112%,rgba(245,158,11,.22),transparent 62%),var(--bg)}
 .in.pin{font-size:26px;letter-spacing:.4em;text-align:center}
 .ctc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
 .ctc .seg span{min-height:38px;padding:6px 12px;font-size:14px}
@@ -275,11 +275,11 @@ details.grp summary b{margin-inline-start:auto;font-family:var(--hf);font-size:2
 details.grp .sl{padding:0 16px 14px;display:flex;flex-wrap:wrap;gap:6px}
 details.grp code{background:var(--soft);padding:3px 8px;border-radius:6px;font-size:14px}
 body.auth header.app,body.auth #localbar{display:none}
-body.auth{background:radial-gradient(1100px 620px at 8% -12%,rgba(14,165,233,.38),transparent 62%),radial-gradient(900px 620px at 112% 112%,rgba(99,102,241,.34),transparent 62%),var(--bg);background-attachment:fixed}
+body.auth{background:radial-gradient(1100px 620px at 8% -12%,rgba(20,184,166,.34),transparent 62%),radial-gradient(900px 620px at 112% 112%,rgba(245,158,11,.22),transparent 62%),var(--bg);background-attachment:fixed}
 body.auth main{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:28px 16px calc(28px + env(safe-area-inset-bottom))}
-.authcard{width:min(420px,100%);background:var(--card);border:1px solid var(--line);border-radius:28px;padding:30px 26px;box-shadow:0 34px 70px -34px rgba(2,132,199,.55)}
+.authcard{width:min(420px,100%);background:var(--card);border:1px solid var(--line);border-radius:28px;padding:30px 26px;box-shadow:0 34px 70px -34px rgba(15,118,110,.5)}
 .authhead{text-align:center;margin-bottom:22px}
-.authlogo{width:104px;height:104px;border-radius:28px;overflow:hidden;margin:0 auto;box-shadow:0 22px 44px -16px rgba(2,132,199,.75)}
+.authlogo{width:104px;height:104px;border-radius:28px;overflow:hidden;margin:0 auto;box-shadow:0 22px 44px -16px rgba(15,118,110,.6)}
 .authlogo svg{width:100%;height:100%;display:block}
 .authhead h1{margin:16px 0 2px;font-size:40px;letter-spacing:-.03em}
 .authhead p{margin:0;color:var(--mute)}
@@ -482,11 +482,11 @@ function sbUpdate(id){
 document.addEventListener('input',e=>{const t=e.target;if(t.id?.startsWith('sb-')){sbUpdate(t.id.slice(3));if(e.inputType==='insertLineBreak'||/\n$/.test(t.value))play('scan')}});
 
 /* ---------- navigazione ---------- */
-const views=()=>S.boss?['agenda','nuova','archivio','report','magazzino','rfid','credenziali','tecnici','impostazioni']:S.admin?['agenda','nuova','archivio','report','magazzino','rfid','credenziali']:['agenda','materiale','rfid','credenziali','resa','profilo'];
+const views=()=>(S.super?['aziende']:[]).concat(S.role==='magazziniere'&&!S.isOwner?['magazzino','rfid','credenziali','profilo']:S.boss?['agenda','nuova','archivio','report','magazzino','rfid','credenziali','tecnici','impostazioni']:S.admin?['agenda','nuova','archivio','report','magazzino','rfid','credenziali']:['agenda','materiale','rfid','credenziali','resa','profilo']);
 function tabs(){
-  const lab=S.admin?{agenda:['cal','Agenda'],nuova:['plus',S.editId?'Modifica':'Nuova pratica'],archivio:['arch','Archivio'],report:['chart','Riepilogo'],magazzino:['box','Magazzino'],rfid:['rfid','RFID'],credenziali:['key','Credenziali'],tecnici:['users','Utenti'],impostazioni:['gear','Impostazioni']}:{agenda:['cal','Le mie pratiche'],archivio:['arch','Archivio'],materiale:['box','Il mio materiale'],rfid:['rfid','RFID'],credenziali:['key','Credenziali'],resa:['chart','La mia resa'],profilo:['user','Profilo']};
+  const lab=S.admin?{agenda:['cal','Agenda'],nuova:['plus',S.editId?'Modifica':'Nuova pratica'],archivio:['arch','Archivio'],report:['chart','Riepilogo'],magazzino:['box','Magazzino'],rfid:['rfid','RFID'],credenziali:['key','Credenziali'],aziende:['folder','Aziende'],profilo:['user','Profilo'],tecnici:['users','Utenti'],impostazioni:['gear','Impostazioni']}:{agenda:['cal','Le mie pratiche'],archivio:['arch','Archivio'],materiale:['box','Il mio materiale'],rfid:['rfid','RFID'],credenziali:['key','Credenziali'],resa:['chart','La mia resa'],profilo:['user','Profilo']};
   $('#tabs').innerHTML=(S.state==='ok'&&!S.gate)?views().map(v=>`<a href="#${v}" class="${S.view===v?'on':''}">${ic(lab[v][0])}<span>${lab[v][1]}</span></a>`).join(''):'';
-  gemPaint();$('#who').textContent=S.state!=='ok'?'Non connesso':S.gate?'Accesso':(S.isOwner?'Proprietario':(S.tec.get(S.me)?.nome||'')+' · '+(RUOLI[S.role]||''));
+  gemPaint();$('#who').textContent=S.state!=='ok'?'Non connesso':S.gate?'Accesso':(S.super?'Gestore':(S.tec.get(S.me)?.nome||'')+' · '+(RUOLI[S.role]||''));{const ls=document.querySelector('.logo small');if(ls&&S.azNome)ls.textContent=S.azNome}
 }
 function show(v){S.view=views().includes(v)?v:'agenda';if(location.hash.slice(1)!==S.view)location.hash=S.view;render();window.scrollTo(0,0)}
 addEventListener('hashchange',()=>{nfcStop();const v=location.hash.slice(1);if(v!==S.view){S.editId=null;S.dupOk=null;S.view=views().includes(v)?v:'agenda';render();window.scrollTo(0,0)}});
@@ -503,7 +503,8 @@ function render(){
   else if(v==='report'){m.innerHTML=reportHTML(false);bindReport();renderReport()}
   else if(v==='impostazioni'){m.innerHTML=impHTML();bindImp()}
   else if(v==='resa'){m.innerHTML=reportHTML(true);bindReport();renderReport()}
-  else if(v==='tecnici')m.innerHTML=utentiHTML();
+  else if(v==='tecnici'){m.innerHTML=utentiHTML();bindUt()}
+  else if(v==='aziende'){m.innerHTML=AZ?`<div id="azp">${azHTML()}</div>`:'<div id="azp"><p class="note">Carico le aziende…</p></div>';loadAz()}
   else if(v==='profilo'){m.innerHTML=profileHTML(false)+`<div class="msg" style="margin-top:16px">${gemCardHTML()}</div>`;bindProfile()}
   else if(v==='materiale'){m.innerHTML=materialeHTML();bindMateriale()}
   else if(v==='archivio'){m.innerHTML=archHTML();bindArch();renderArch()}
@@ -2013,7 +2014,7 @@ function impHTML(){const c=S.cfg;
   <div class="card" style="margin-top:14px"><h3>Backup</h3>
    <p class="note" style="margin-top:-4px">Scarica una copia di tutti i dati: pratiche, archivio, magazzino, prodotti e utenti.</p>
    <div class="acts"><button class="btn yel" data-bkxlsx>${ic('arch')}Scarica backup Excel</button><button class="btn" data-bkjson>Scarica backup completo (JSON)</button></div>
-   ${S.remote?`<h3 style="margin-top:18px;font-size:20px">Backup mensile automatico su Google Drive</h3><p class="note">Ogni mese viene salvata una copia completa del foglio nella cartella <b>FiberTeam Backup</b> sul tuo Drive. Vengono tenuti gli ultimi 12 mesi.</p>
+   ${S.remote&&S.super?`<h3 style="margin-top:18px;font-size:20px">Backup mensile automatico su Google Drive</h3><p class="note">Ogni mese viene salvata una copia completa del foglio nella cartella <b>FiberTeam Backup</b> sul tuo Drive. Vengono tenuti gli ultimi 12 mesi.</p>
    <div class="acts"><button class="btn sm" data-bknow>Fai un backup ora</button><span class="note" id="bkmsg"></span></div><div id="bklist" style="margin-top:10px"><p class="note">Caricamento elenco…</p></div>`:''}
    ${S.inClaude?'<p class="note">Nella versione su Claude i file scaricati possono essere bloccati: usa la versione su GitHub per i backup.</p>':''}</div>`}
 function commCardHTML(){const l=(S.cfgMap.get('committenti')||{}).lista||[];
@@ -2038,7 +2039,7 @@ function bindComm(){const f=$('#cmf');if(!f)return;const cur=()=>((S.cfgMap.get(
 async function bindImp(){bindComm();
   const fm=$('#cfgmsg');fm.onsubmit=async e=>{e.preventDefault();await cfgSave({azienda:String(new FormData(fm).get('azienda')||'').trim()})};
   const fs=$('#cfgsec');if(fs)fs.onsubmit=async e=>{e.preventDefault();const fd=new FormData(fs);await cfgSave({lockMin:+fd.get('lockMin')||0,logoutDays:+fd.get('logoutDays')||0,pinObbl:fd.get('pinObbl')==='on'})};
-  if(S.remote){try{const r=await S.call('backups',{});$('#bklist').innerHTML=r.items.length?`<div class="tlist">${r.items.slice(0,15).map(b=>`<a class="trow" href="${esc(b.url)}" target="_blank" rel="noopener" style="text-decoration:none"><div class="nm" style="font-size:15px">${esc(b.nome)}</div><span class="note">Apri su Drive</span></a>`).join('')}</div><p class="note" style="margin-top:8px"><a href="${esc(r.cartella)}" target="_blank" rel="noopener">Apri la cartella FiberTeam Backup</a></p>`:'<div class="empty">Nessun backup ancora: il primo viene creato automaticamente questo mese.</div>'}catch(x){const b=$('#bklist');if(b)b.innerHTML=`<p class="note">${esc(isNetErr(x)?'Serve la rete per vedere i backup su Drive.':x.message)}</p>`}}
+  if(S.remote&&S.super){try{const r=await S.call('backups',{});$('#bklist').innerHTML=r.items.length?`<div class="tlist">${r.items.slice(0,15).map(b=>`<a class="trow" href="${esc(b.url)}" target="_blank" rel="noopener" style="text-decoration:none"><div class="nm" style="font-size:15px">${esc(b.nome)}</div><span class="note">Apri su Drive</span></a>`).join('')}</div><p class="note" style="margin-top:8px"><a href="${esc(r.cartella)}" target="_blank" rel="noopener">Apri la cartella FiberTeam Backup</a></p>`:'<div class="empty">Nessun backup ancora: il primo viene creato automaticamente questo mese.</div>'}catch(x){const b=$('#bklist');if(b)b.innerHTML=`<p class="note">${esc(isNetErr(x)?'Serve la rete per vedere i backup su Drive.':x.message)}</p>`}}
 }
 async function cfgSave(o){try{await S.db.doc('config/app').set({...S.cfg,...o});toast('Impostazioni salvate')}catch(x){toast(errText(x))}}
 function backupData(){const o={};for(const [n,m] of [['pratiche',S.pr],['esiti',S.es],['prodotti',S.pd],['unita',S.un],['rfid',S.rf],['tecnici',S.tec],['ruoli',S.roles]])o[n]=Object.fromEntries(m);o.config=S.cfg;o.esportatoIl=new Date().toISOString();o.app='FiberTeam';return o}
@@ -2060,7 +2061,7 @@ async function backupXlsx(){const X=await loadXLSX();const wb=X.utils.book_new()
   const out=X.write(wb,{bookType:'xlsx',type:'array'});dl(new Blob([out],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),`FiberTeam-backup-${stamp}.xlsx`);toast('Backup Excel scaricato')}
 
 /* ---------- utenti e accesso ---------- */
-const RUOLI={tecnico:'Tecnico',ufficio:'Ufficio',admin:'Amministratore'};
+const RUOLI={tecnico:'Tecnico',ufficio:'Ufficio',magazziniere:'Magazziniere',admin:'Amministratore'};
 function roleInfo(id){const r=S.roles.get(id),t=S.tec.get(id);
   if(r&&r.stato)return{ruolo:r.ruolo||'tecnico',stato:r.stato};
   if(t&&!t.richiesta)return{ruolo:'tecnico',stato:'attivo'};
@@ -2074,7 +2075,7 @@ function computeRole(){
   if(r.stato==='attivo')return{role:r.ruolo,gate:null};
   return{role:r.ruolo,gate:r.stato==='attesa'?'attesa':'bloccato'};
 }
-function applyRole(){const c=computeRole();const ch=c.role!==S.role||c.gate!==S.gate;S.role=c.role;S.gate=c.gate;S.admin=c.role==='admin'||c.role==='ufficio';S.boss=c.role==='admin';if(ch&&!views().includes(S.view))S.view='agenda';return ch}
+function applyRole(){const c=computeRole();const ch=c.role!==S.role||c.gate!==S.gate;S.role=c.role;S.gate=c.gate;S.admin=c.role==='admin'||c.role==='ufficio'||c.role==='magazziniere';S.boss=c.role==='admin';if(ch&&!views().includes(S.view))S.view='agenda';return ch}
 function accessHTML(){
   const g=S.gate,me=S.tec.get(S.me)||{};
   const hero=authHead();
@@ -2104,6 +2105,7 @@ function utentiHTML(){
   const stats=id=>{let oggi=0,aperte=0,fatte=0;for(const [pid,p] of S.pr)if(tecsOf(p).includes(id)){const st=statoOf(pid,p);if(st==='fatta')fatte++;else{aperte++;if(p.data===t)oggi++}}const mat=[...S.un.values()].filter(u=>u.stato==='tecnico'&&u.tecnicoId===id).length;return `<span class="meta"><span>Oggi <b>${oggi}</b></span><span>Aperte <b>${aperte}</b></span><span>Completate <b>${fatte}</b></span><span>Materiale <b>${mat}</b></span></span>`};
   const sel=(u)=>`<select class="in" style="width:auto;min-height:36px" data-urole="${esc(u.id)}" ${can?'':'disabled'}>${Object.entries(RUOLI).map(([k,l])=>`<option value="${k}" ${u.r.ruolo===k?'selected':''}>${l}</option>`).join('')}</select>`;
   return `<div class="ph"><div><h1>Utenti</h1><div class="sub" style="text-transform:none">${act.length} attivi · ${pend.length} da confermare</div></div></div>
+  ${invHTML()}
   ${!can?'<div class="dupw">Per confermare le registrazioni e cambiare i ruoli devi essere il proprietario dell\'app o averla condivisa come Editor.</div>':''}
   <h2 class="cond" style="font-size:24px;margin:8px 0 10px">Da confermare</h2>
   <div class="tlist" style="margin-bottom:22px">${pend.length?pend.map(u=>`<div class="trow" style="border-color:var(--wait)"><div class="nm">${esc(u.x.nome||'—')}<div class="note" style="font-weight:400">${esc(u.x.telefono||'')} · chiede: ${esc(RUOLI[u.x.ruoloRichiesto]||'Tecnico')} · ${esc(dt(u.x.createdAt))}</div></div>${sel(u)}<button class="btn sm yel" data-uok="${esc(u.id)}" ${can?'':'disabled'}>Conferma</button><button class="btn sm dng" data-uno="${esc(u.id)}" ${can?'':'disabled'}>Rifiuta</button></div>`).join(''):'<div class="empty">Nessuna registrazione in attesa.</div>'}</div>
@@ -2159,6 +2161,60 @@ function bindProfile(){
     b.disabled=false};
 }
 
+
+/* ---------- più aziende: gestore, inviti, utenti ---------- */
+const regCode=()=>{try{const c=new URLSearchParams(location.search).get('codice');if(c)LS.set('fiberteam-codice',c.toUpperCase());return (c||LS.get('fiberteam-codice')||'').toUpperCase()}catch(e){return ''}};
+const genPw=()=>{const A='abcdefghjkmnpqrstuvwxyz23456789',r=crypto.getRandomValues(new Uint32Array(10));let x='';for(const n of r)x+=A[n%A.length];return x.slice(0,5)+'-'+x.slice(5)};
+const appLink=c=>location.origin+location.pathname+(c?'?codice='+encodeURIComponent(c):'');
+async function copyTxt(t,msg){try{await navigator.clipboard.writeText(t);toast(msg||'Copiato')}catch(x){prompt('Copia il testo',t)}}
+function credBox(o){const t=`FiberTeam${o.azienda?' – '+o.azienda:''}\nIndirizzo: ${appLink()}\nEmail: ${o.email}\nPassword: ${o.password}${o.codice?`\nCodice azienda per far registrare i colleghi: ${o.codice}`:''}`;
+  return `<div class="dupw" style="margin-top:12px;white-space:pre-wrap"><b>Credenziali da consegnare</b>\n${esc(t)}</div><div class="acts"><button type="button" class="btn sm yel" data-cpy="${esc(t)}">Copia</button>${navigator.share?`<button type="button" class="btn sm" data-shr="${esc(t)}">Condividi</button>`:''}</div>`}
+let AZ=null;
+async function loadAz(){try{const r=await S.call('aziende',{});AZ=r.items;const b=$('#azp');if(b)b.innerHTML=azHTML()}catch(x){const b=$('#azp');if(b)b.innerHTML=`<p class="err">${esc(x.message)}</p>`}}
+function superHome(){S.state='ok';setAuth(false);$('#tabs').innerHTML='';$('#who').textContent='Gestore';const ls=document.querySelector('.logo small');if(ls)ls.textContent='Pannello del gestore';
+  const hr=$('.hr');if(hr&&!$('#azout')){const b=document.createElement('button');b.id='azout';b.className='thm';b.title='Esci';b.setAttribute('aria-label','Esci');b.innerHTML='<svg class="i" viewBox="0 0 24 24"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h11"/></svg>';b.onclick=logout;hr.appendChild(b)}
+  $('#main').innerHTML='<div id="azp"><p class="note">Carico le aziende…</p></div>';loadAz()}
+function azHTML(){const l=AZ||[];
+  return `<div class="ph"><div><h1>Aziende</h1><div class="sub" style="text-transform:none">Sei il gestore di FiberTeam: ogni azienda ha utenti, pratiche e magazzino separati.${S.az?` Ora sei dentro <b>${esc(S.azNome)}</b>.`:' Scegli un\'azienda per entrarci.'}</div></div>${S.az?`<div class="sp"><button class="btn" data-azgo="">Torna al pannello</button></div>`:''}</div>
+  <div class="grid2" style="align-items:start">
+  <div>${l.length?l.map(a=>`<div class="card" style="margin-bottom:12px"><div class="top2"><h3 style="margin:0;padding:0">${esc(a.nome)}</h3><span class="pill ${a.attiva?'ok':'ko'}">${a.attiva?'Attiva':'Sospesa'}</span>${S.az===a.id?'<span class="pill neu">Sei qui</span>':''}</div>
+    <div class="note" style="margin:6px 0">Codice registrazione <b style="font-family:monospace;font-size:15px;letter-spacing:.08em">${esc(a.codice)}</b> · ${a.utenti.length} ${a.utenti.length===1?'utente':'utenti'}${a.creata?' · creata il '+esc(dmy(a.creata.slice(0,10))):''}</div>
+    <div class="acts"><button class="btn sm yel" data-azgo="${esc(a.id)}">Entra</button><button class="btn sm" data-azon="${esc(a.id)}" data-v="${a.attiva?0:1}">${a.attiva?'Sospendi':'Riattiva'}</button><button class="btn sm" data-azren="${esc(a.id)}">Rinomina</button><button class="btn sm" data-azcod="${esc(a.id)}">Nuovo codice</button><button class="btn sm" data-cpy="${esc(appLink(a.codice))}">Copia link registrazione</button></div>
+    <details style="margin-top:8px"><summary class="note" style="cursor:pointer">Utenti e password</summary>${a.utenti.map(u=>`<div class="cmrow"><span style="flex:1;overflow-wrap:anywhere">${esc(u.email)}<span class="note"> · ${u.ultimo?'ultimo accesso '+esc(dt(u.ultimo)):'mai entrato'}</span></span><button class="btn sm" data-azpw="${esc(u.id)}" data-em="${esc(u.email)}">Nuova password</button></div>`).join('')||'<p class="note">Nessun utente.</p>'}</details></div>`).join(''):'<div class="card"><p class="note">Nessuna azienda ancora: crea la prima con il modulo.</p></div>'}</div>
+  <form class="card" id="azf" novalidate><h3>Nuova azienda</h3><p class="note" style="margin-top:-4px">Crei l'azienda e il suo amministratore. Gli consegni email e password: lui poi registra e gestisce i suoi utenti.</p>
+   <label class="f">Nome dell'azienda<input class="in" name="nome" placeholder="Es. Rossi Impianti srl"></label>
+   <label class="f">Nome e cognome dell'amministratore<input class="in" name="nomeAdmin" placeholder="Es. Mario Rossi"></label>
+   <label class="f">Email dell'amministratore<input class="in" name="email" type="email" autocapitalize="off" spellcheck="false"></label>
+   <label class="f">Password iniziale<span class="cmrow" style="margin:0"><input class="in" name="password" value="${genPw()}" autocomplete="off" spellcheck="false"><button type="button" class="btn sm" data-genpw>Genera</button></span></label>
+   <div class="err" id="azerr"></div><div class="acts"><button class="btn yel" type="submit">${ic('plus')}Crea azienda</button></div><div id="azcred"></div></form></div>`}
+async function azDo(o,msg){try{await S.call('modAzienda',o);toast(msg);await loadAz()}catch(x){toast(x.message)}}
+function invHTML(){if(!S.remote||!S.canApprove)return '';const c=S.codice;
+  return `<div class="grid2" style="align-items:start;margin-bottom:16px"><div class="card"><h3>Fai registrare i colleghi</h3><p class="note" style="margin-top:-4px">Manda il link: si registrano con il codice di ${esc(S.azNome||'questa azienda')} e poi li confermi qui sotto scegliendo il ruolo.</p>${c?`<div style="font:700 24px/1.2 ui-monospace,monospace;letter-spacing:.14em;margin:6px 0 10px">${esc(c)}</div><div class="acts"><button class="btn sm yel" data-cpy="${esc(appLink(c))}">Copia link</button>${navigator.share?`<button class="btn sm" data-shr="${esc('Registrati su FiberTeam per '+(S.azNome||'la nostra azienda')+': '+appLink(c))}">Condividi</button>`:''}<button class="btn sm" data-newcod>Nuovo codice</button></div>`:'<p class="note">Codice non disponibile.</p>'}</div>
+  <form class="card" id="cuf" novalidate><h3>Crea un utente</h3><p class="note" style="margin-top:-4px">Oppure crei tu l'account e consegni email e password: è già attivo.</p>
+   <label class="f">Nome e cognome<input class="in" name="nome"></label><label class="f">Email<input class="in" name="email" type="email" autocapitalize="off" spellcheck="false"></label>
+   <div class="grid2"><label class="f">Password<input class="in" name="password" value="${genPw()}" autocomplete="off" spellcheck="false"></label><label class="f">Ruolo<select class="in" name="ruolo">${Object.entries(RUOLI).map(([k,l])=>`<option value="${k}" ${k==='tecnico'?'selected':''}>${l}</option>`).join('')}</select></label></div>
+   <div class="err" id="cuerr"></div><div class="acts"><button class="btn yel" type="submit">${ic('plus')}Crea utente</button></div><div id="cucred"></div></form></div>`}
+function bindUt(){const f=$('#cuf');if(!f)return;f.onsubmit=async e=>{e.preventDefault();const fd=new FormData(f),g=k=>String(fd.get(k)||'').trim(),er=$('#cuerr');er.textContent='';
+  if(!g('nome')||!g('email')){er.textContent='Scrivi nome ed email.';return}const b=f.querySelector('button[type=submit]');b.disabled=true;
+  try{await S.call('creaUtente',{nome:g('nome'),email:g('email'),password:g('password'),ruolo:g('ruolo')});$('#cucred').innerHTML=credBox({azienda:S.azNome,email:g('email').toLowerCase(),password:g('password')});f.elements.nome.value='';f.elements.email.value='';f.elements.password.value=genPw();play('ok');toast('Utente creato: compare nell\'elenco fra pochi secondi')}
+  catch(x){er.textContent=errText(x)}finally{b.disabled=false}}}
+document.addEventListener('click',async e=>{const t=e.target;if(!t.closest)return;
+  const cp=t.closest('[data-cpy]');if(cp){copyTxt(cp.dataset.cpy);return}
+  const sh=t.closest('[data-shr]');if(sh){try{await navigator.share({text:sh.dataset.shr})}catch(x){}return}
+  if(t.closest('[data-genpw]')){const i=t.closest('form')?.querySelector('[name=password]');if(i)i.value=genPw();return}
+  const go=t.closest('[data-azgo]');if(go){LS.set('fiberteam-az',go.dataset.azgo||null);location.hash='';location.reload();return}
+  const on=t.closest('[data-azon]');if(on){if(on.dataset.v==='0'&&!confirm('Sospendere questa azienda? I suoi utenti non potranno entrare finché non la riattivi. I dati restano salvati.'))return;await azDo({id:on.dataset.azon,attiva:on.dataset.v==='1'},on.dataset.v==='1'?'Azienda riattivata':'Azienda sospesa');return}
+  const rn=t.closest('[data-azren]');if(rn){const a=(AZ||[]).find(x=>x.id===rn.dataset.azren);const n=prompt('Nuovo nome dell\'azienda',a?.nome||'');if(n&&n.trim())await azDo({id:rn.dataset.azren,nome:n.trim()},'Nome cambiato');return}
+  const cd=t.closest('[data-azcod]');if(cd){if(!confirm('Creare un nuovo codice di registrazione? Il vecchio smette di funzionare.'))return;await azDo({id:cd.dataset.azcod,nuovoCodice:true},'Nuovo codice creato');return}
+  const pw=t.closest('[data-azpw]');if(pw){const p=prompt('Nuova password per '+pw.dataset.em+' (almeno 6 caratteri)',genPw());if(!p)return;try{await S.call('setPassword',{userId:pw.dataset.azpw,password:p});copyTxt(`Email: ${pw.dataset.em}\nPassword: ${p}`,'Password cambiata e copiata')}catch(x){toast(x.message)}return}
+  if(t.closest('[data-newcod]')){if(!confirm('Creare un nuovo codice? Il link vecchio smette di funzionare.'))return;try{const r=await S.call('nuovoCodice',{});S.codice=r.codice;toast('Nuovo codice: '+r.codice);render()}catch(x){toast(errText(x))}return}
+});
+document.addEventListener('submit',async e=>{if(e.target.id!=='azf')return;e.preventDefault();const f=e.target,fd=new FormData(f),g=k=>String(fd.get(k)||'').trim(),er=$('#azerr');er.textContent='';
+  if(!g('nome')){er.textContent='Scrivi il nome dell\'azienda.';return}if(!g('email')){er.textContent='Scrivi l\'email dell\'amministratore.';return}
+  const b=f.querySelector('button[type=submit]');b.disabled=true;b.textContent='Creo l\'azienda…';
+  try{const r=await S.call('creaAzienda',{nome:g('nome'),nomeAdmin:g('nomeAdmin'),email:g('email'),password:g('password')});const cred=credBox({azienda:r.nome,email:r.email,password:g('password'),codice:r.codice});await loadAz();const c=$('#azcred');if(c)c.innerHTML=cred;play('ok');toast('Azienda creata')}
+  catch(x){er.textContent=x.message;b.disabled=false;b.innerHTML=ic('plus')+'Crea azienda'}});
+
 /* ---------- modalità Google (foglio + Apps Script, es. GitHub Pages) ---------- */
 const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
 async function apiCall(api,action,body){
@@ -2171,6 +2227,7 @@ function loginHTML(api,msg){return `<form class="authcard" id="loginf" novalidat
   <label class="f">Email<input class="in" name="email" type="email" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false"></label>
   <label class="f">Password<input class="in" name="password" type="password" autocomplete="current-password"></label>
   <label class="f" id="lpw2" hidden style="display:none">Ripeti la password<input class="in" name="password2" type="password" autocomplete="new-password"></label>
+  <label class="f" id="lcod" hidden style="display:none">Codice azienda<input class="in mono" name="codice" value="${esc(regCode())}" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="Te lo dà il responsabile della tua azienda" style="text-transform:uppercase;letter-spacing:.12em"></label>
   <p class="note" id="lnote" style="margin:-4px 0 10px">Non hai un account? Scegli <b>Registrati</b>: il responsabile conferma il tuo accesso.</p>
   <div class="err" id="lerr">${esc(msg||'')}</div><button class="btn yel" type="submit" id="lgo">Accedi</button>
   <p class="authfoot">Password dimenticata? Chiedila al responsabile.<br><button type="button" class="lnk" id="lchg" style="font-size:13px;margin-top:6px">Cambia server</button></p></form>`}
@@ -2184,13 +2241,14 @@ function waitServer(){return new Promise(res=>{
 function waitLogin(api,msg){return new Promise(res=>{
   setAuth(true);$('#tabs').innerHTML='';$('#who').textContent='Accesso';
   $('#main').innerHTML=loginHTML(api,msg);let mode='login';const f=$('#loginf');
-  $('#lmode').onclick=e=>{const b=e.target.closest('[data-lm]');if(!b)return;mode=b.dataset.lm;$('#lmode').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));$('#lpw2').hidden=mode!=='reg';$('#lpw2').style.display=mode==='reg'?'':'none';$('#lpw2').querySelector('input').value='';$('#lgo').textContent=mode==='reg'?'Crea account':'Accedi';$('#lnote').innerHTML=mode==='reg'?'Dopo la registrazione inserisci nome e ruolo: il responsabile conferma il tuo accesso.':'Non hai un account? Scegli <b>Registrati</b>: il responsabile conferma il tuo accesso.'};
+  $('#lmode').onclick=e=>{const b=e.target.closest('[data-lm]');if(!b)return;mode=b.dataset.lm;$('#lmode').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));$('#lpw2').hidden=mode!=='reg';$('#lpw2').style.display=mode==='reg'?'':'none';$('#lcod').hidden=mode!=='reg';$('#lcod').style.display=mode==='reg'?'':'none';$('#lpw2').querySelector('input').value='';$('#lgo').textContent=mode==='reg'?'Crea account':'Accedi';$('#lnote').innerHTML=mode==='reg'?'Dopo la registrazione inserisci nome e ruolo: il responsabile conferma il tuo accesso.':'Non hai un account? Scegli <b>Registrati</b>: il responsabile conferma il tuo accesso.'};
+  if(regCode()&&!msg)setTimeout(()=>$('#lmode [data-lm=reg]')?.click(),0);
   $('#lchg').onclick=()=>{LS.set('fiberteam-api',null);LS.set('fiberteam-token',null);location.search='';location.reload()};
   f.onsubmit=async e=>{e.preventDefault();const fd=new FormData(f),em=String(fd.get('email')||'').trim(),pw=String(fd.get('password')||'');const er=$('#lerr');er.textContent='';
     if(!em||!pw){er.textContent='Inserisci email e password.';return}
     if(mode==='reg'&&pw!==String(fd.get('password2')||'')){er.textContent='Le due password non coincidono.';return}
     const b=$('#lgo');b.disabled=true;b.textContent='Attendi…';
-    try{const r=await apiCall(api,mode==='reg'?'register':'login',{email:em,password:pw});LS.set('fiberteam-token',r.token);res(r.token)}
+    try{const r=await apiCall(api,mode==='reg'?'register':'login',{email:em,password:pw,codice:String(fd.get('codice')||'').trim().toUpperCase()});LS.set('fiberteam-token',r.token);res(r.token)}
     catch(x){er.textContent=x.message==='Failed to fetch'?'Impossibile raggiungere il server: controlla la connessione o l\'indirizzo.':x.message;b.disabled=false;b.textContent=mode==='reg'?'Crea account':'Accedi'}};
 })}
 /* archivio locale sul dispositivo (IndexedDB) per lavorare senza rete */
@@ -2201,28 +2259,30 @@ const IDB={db:null,open(){return this.db||(this.db=new Promise((ok,ko)=>{try{con
 const isNetErr=x=>!navigator.onLine||x instanceof TypeError||/fetch|network|rete|server non risponde/i.test(String(x&&x.message||''));
 const PENDING_URL={};
 async function remoteClaude(api){
-  S.remote=true;S.api=api;let token=LS.get('fiberteam-token'),me=null,msg='',offlineStart=false;
+  S.remote=true;S.api=api;S.az=LS.get('fiberteam-az')||'';let token=LS.get('fiberteam-token'),me=null,msg='',offlineStart=false;
   for(;;){
     if(!token)token=await waitLogin(api,msg);
-    try{me=await apiCall(api,'me',{token});IDB.set('me',{token,me});break}
+    try{me=await apiCall(api,'me',{token,az:S.az});IDB.set('me',{token,me});break}
     catch(x){
       if(x.message==='auth'){msg='Sessione scaduta: accedi di nuovo.';token=null;LS.set('fiberteam-token',null);continue}
       const c=await IDB.get('me');
       if(isNetErr(x)&&c&&c.token===token){me=c.me;offlineStart=true;break}
       msg=x.message;setAuth(true);$('#main').innerHTML=`<div class="authcard">${authHead()}<h3>Server non raggiungibile</h3><p>${esc(isNetErr(x)?'Nessuna connessione e nessun dato salvato su questo dispositivo: collegati a internet almeno una volta.':msg)}</p><div class="acts"><button class="btn yel" onclick="location.reload()">Riprova</button></div></div>`;await new Promise(()=>{})}
   }
-  S.email=me.email;S.token=token;
-  const call=(a,b)=>apiCall(api,a,{token,...b}).catch(x=>{if(x.message==='auth'){LS.set('fiberteam-token',null);location.reload()}throw x});
+  S.email=me.email;S.token=token;S.super=!!me.super;S.azNome=me.azNome||'';S.codice=me.codice||'';
+  if(S.super&&S.az&&!me.az){LS.set('fiberteam-az',null);S.az=''}
+  if(S.super&&!me.az){S.call=(a,b)=>apiCall(api,a,{token,...b}).catch(x=>{if(x.message==='auth'){LS.set('fiberteam-token',null);location.reload()}throw x});superHome();await new Promise(()=>{})}
+  const call=(a,b)=>apiCall(api,a,{token,az:S.az,...b}).catch(x=>{if(x.message==='auth'){LS.set('fiberteam-token',null);location.reload()}throw x});
   S.call=call;
   const docs=new Map(),subs=[];let since=0,synced=false,syncing=null;
-  const CK='cache:'+me.id;
+  const CK='cache:'+me.id+':'+(me.az||'');
   const colOf=p=>p.split('/').slice(0,-1).join('/');
   const snap=c=>{const n=c.split('/').length+1;const out=[];for(const [k,v] of docs)if(k.startsWith(c+'/')&&k.split('/').length===n)out.push({id:k.split('/').pop(),exists:true,data:()=>v,metadata:{fromCache:false,hasPendingWrites:false}});return{docs:out.sort((a,b)=>a.id<b.id?-1:1),metadata:{fromCache:false,hasPendingWrites:false}}};
   const notify=cols=>subs.forEach(([c,f])=>{if(!cols||cols.has(c))try{f(snap(c))}catch(e){}});
   let saveT=null;const saveCache=()=>{clearTimeout(saveT);saveT=setTimeout(()=>IDB.set(CK,{since,docs:[...docs]}),400)};
   // coda delle operazioni fatte senza rete
-  let outbox=(await IDB.get('outbox:'+me.id))||{ops:[],blobs:[],map:{}};
-  const saveOut=()=>{IDB.set('outbox:'+me.id,outbox);netUI()};
+  let outbox=(await IDB.get('outbox:'+me.id+':'+(me.az||'')))||{ops:[],blobs:[],map:{}};
+  const saveOut=()=>{IDB.set('outbox:'+me.id+':'+(me.az||''),outbox);netUI()};
   const netUI=()=>{const n=outbox.ops.length+outbox.blobs.length,b=$('#netbar');if(!b)return;
     if(!navigator.onLine||S.netErr){b.innerHTML=`<div class="wrap"><div class="netb off">${ic('box')}<b>Senza rete</b><span>Puoi continuare a lavorare: ${n?n+' operazioni in attesa, partono':'le modifiche partono'} da sole quando torna il segnale.</span></div></div>`}
     else if(n){b.innerHTML=`<div class="wrap"><div class="netb">${ic('box')}<b>Invio in corso</b><span>${n} operazioni in attesa…</span></div></div>`}else b.innerHTML=''};
