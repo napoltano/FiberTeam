@@ -11,13 +11,13 @@
  *     Esegui come: Me · Chi ha accesso: Chiunque → Esegui il deployment.
  *  5. Copia l'URL che finisce con /exec e incollalo in FiberTeam.
  */
-const VERSION = 6;
+const VERSION = 7;
 const BACKUP_KEEP = 12;     // backup mensili conservati su Drive
 const ARCHIVE_DAYS = 365;   // pratiche chiuse da più di un anno vanno nello Storico
 const TOMBSTONE_DAYS = 45; // righe eliminate tenute per avvisare i dispositivi, poi tolte
 const SHEET_ID = '1No2TfqW-ZhyFhbS1rrZ79EJlksufo42DiQy754ISfBA';
 const SESSION_DAYS = 90;
-const RUOLI_ = ['tecnico', 'ufficio', 'magazziniere', 'admin'];
+const RUOLI_ = ['tecnico', 'backoffice', 'ufficio', 'magazziniere', 'admin'];
 
 let SS_ = null;
 function ss_() {
@@ -197,7 +197,7 @@ function canWrite_(path, id, role) {
   if (!role.attivo) return false;
   if (col === 'ruoli' || col === 'tecnici' || col === 'credenziali') return role.ruolo === 'admin';
   if (col === 'config' && p[1] === 'committenti') return role.ruolo === 'admin';
-  if (role.ruolo === 'admin' || role.ruolo === 'ufficio') return true;
+  if (role.ruolo === 'admin' || role.ruolo === 'ufficio' || role.ruolo === 'backoffice') return true;
   if (role.ruolo === 'magazziniere') return ['prodotti', 'unita', 'rfid'].indexOf(col) >= 0;
   return ['pratiche', 'esiti', 'unita', 'rfid'].indexOf(col) >= 0;
 }

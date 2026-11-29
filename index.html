@@ -482,7 +482,7 @@ function sbUpdate(id){
 document.addEventListener('input',e=>{const t=e.target;if(t.id?.startsWith('sb-')){sbUpdate(t.id.slice(3));if(e.inputType==='insertLineBreak'||/\n$/.test(t.value))play('scan')}});
 
 /* ---------- navigazione ---------- */
-const views=()=>(S.super?['aziende']:[]).concat(S.role==='magazziniere'&&!S.isOwner?['magazzino','rfid','credenziali','profilo']:S.boss?['agenda','nuova','archivio','report','magazzino','rfid','credenziali','tecnici','impostazioni']:S.admin?['agenda','nuova','archivio','report','magazzino','rfid','credenziali']:['agenda','materiale','rfid','credenziali','resa','profilo']);
+const views=()=>(S.super?['aziende']:[]).concat(S.role==='magazziniere'&&!S.isOwner?['magazzino','rfid','credenziali','profilo']:S.boss?['agenda','nuova','archivio','report','magazzino','rfid','credenziali','tecnici','impostazioni']:S.role==='backoffice'&&!S.isOwner?['agenda','nuova','archivio','magazzino','rfid','credenziali','profilo']:S.admin?['agenda','nuova','archivio','report','magazzino','rfid','credenziali']:['agenda','materiale','rfid','credenziali','resa','profilo']);
 function tabs(){
   const lab=S.admin?{agenda:['cal','Agenda'],nuova:['plus',S.editId?'Modifica':'Nuova pratica'],archivio:['arch','Archivio'],report:['chart','Riepilogo'],magazzino:['box','Magazzino'],rfid:['rfid','RFID'],credenziali:['key','Credenziali'],aziende:['folder','Aziende'],profilo:['user','Profilo'],tecnici:['users','Utenti'],impostazioni:['gear','Impostazioni']}:{agenda:['cal','Le mie pratiche'],archivio:['arch','Archivio'],materiale:['box','Il mio materiale'],rfid:['rfid','RFID'],credenziali:['key','Credenziali'],resa:['chart','La mia resa'],profilo:['user','Profilo']};
   $('#tabs').innerHTML=(S.state==='ok'&&!S.gate)?views().map(v=>`<a href="#${v}" class="${S.view===v?'on':''}">${ic(lab[v][0])}<span>${lab[v][1]}</span></a>`).join(''):'';
@@ -627,7 +627,7 @@ const GEM_TOOLS=[
 ];
 function gemSystem(){const me=S.tec.get(S.me)?.nome||'';
   return `Sei l'assistente vocale di FiberTeam, l'app che una ditta di installatori di fibra ottica (FTTH) usa per le pratiche di lavoro. Parla sempre italiano, frasi brevissime, niente spiegazioni inutili.
-Chi ti usa: ${me||'utente'}, ruolo ${S.boss?'amministratore':S.admin?'ufficio':'tecnico'}. Oggi è ${new Date().toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}. Sezione aperta: ${S.view}.
+Chi ti usa: ${me||'utente'}, ruolo ${S.boss?'amministratore':S.role==='backoffice'?'back office':S.role==='magazziniere'?'magazziniere':S.admin?'ufficio':'tecnico'}. Oggi è ${new Date().toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}. Sezione aperta: ${S.view}.
 Termini: pratica = lavoro da fare; Delivery = nuova attivazione; Assurance = guasto; committenti ${COMM.join(', ')}; rete Open Fiber o FiberCop; PFS = armadio stradale (codici tipo NA_05/08W22); permuta e splitter sono codici; fasce orarie ${F.map(x=>x.a+'-'+x.b).join(', ')}.
 Regole:
 - Usa sempre gli strumenti per leggere dati: non inventare pratiche, orari, indirizzi o quantità.
@@ -2061,7 +2061,7 @@ async function backupXlsx(){const X=await loadXLSX();const wb=X.utils.book_new()
   const out=X.write(wb,{bookType:'xlsx',type:'array'});dl(new Blob([out],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),`FiberTeam-backup-${stamp}.xlsx`);toast('Backup Excel scaricato')}
 
 /* ---------- utenti e accesso ---------- */
-const RUOLI={tecnico:'Tecnico',ufficio:'Ufficio',magazziniere:'Magazziniere',admin:'Amministratore'};
+const RUOLI={tecnico:'Tecnico',backoffice:'Back office',ufficio:'Ufficio',magazziniere:'Magazziniere',admin:'Amministratore'};
 function roleInfo(id){const r=S.roles.get(id),t=S.tec.get(id);
   if(r&&r.stato)return{ruolo:r.ruolo||'tecnico',stato:r.stato};
   if(t&&!t.richiesta)return{ruolo:'tecnico',stato:'attivo'};
@@ -2075,7 +2075,7 @@ function computeRole(){
   if(r.stato==='attivo')return{role:r.ruolo,gate:null};
   return{role:r.ruolo,gate:r.stato==='attesa'?'attesa':'bloccato'};
 }
-function applyRole(){const c=computeRole();const ch=c.role!==S.role||c.gate!==S.gate;S.role=c.role;S.gate=c.gate;S.admin=c.role==='admin'||c.role==='ufficio'||c.role==='magazziniere';S.boss=c.role==='admin';if(ch&&!views().includes(S.view))S.view='agenda';return ch}
+function applyRole(){const c=computeRole();const ch=c.role!==S.role||c.gate!==S.gate;S.role=c.role;S.gate=c.gate;S.admin=c.role==='admin'||c.role==='ufficio'||c.role==='magazziniere'||c.role==='backoffice';S.boss=c.role==='admin';if(ch&&!views().includes(S.view))S.view='agenda';return ch}
 function accessHTML(){
   const g=S.gate,me=S.tec.get(S.me)||{};
   const hero=authHead();
