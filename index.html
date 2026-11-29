@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FiberTeam</title>
-<meta name="theme-color" content="#0c3b35">
+<meta name="theme-color" content="#0f1f4b">
 <link rel="manifest" href="manifest.webmanifest">
 <script src="config.js?v=4"></script>
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
@@ -18,17 +18,30 @@
 /* VOICE: strumento da cantiere, diretto, leggibile al sole sul telefono.
    IDEA: la bolla di lavoro del tecnico FTTH e il registro di magazzino a seriali.
    PICTURE: l'agenda con le fasce orarie grandi; nel magazzino le schede prodotto con le barre di giacenza.
-   COLOUR and TYPE: verde petrolio #0f766e con accento ambra, barra scura; giallo-ambra per l'anticipo; font di sistema.
+   COLOUR and TYPE: blu #1d4ed8 con accento ambra, barra blu notte; giallo-ambra per l'anticipo; font di sistema.
    LAYOUT: barra app in alto, navigazione in basso su telefono, schede su una colonna sotto 760px. */
 :root{color-scheme:light;--bf:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;--hf:-apple-system,BlinkMacSystemFont,"SF Pro Rounded","SF Pro Display","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
---bg:#eef5f2;--g1:rgba(13,148,136,.13);--g2:rgba(245,158,11,.08);--card:#fff;--ink:#0b201c;--mute:#5b6f6a;--line:#d8e6e1;--soft:#f5faf8;
---sh:0 1px 2px rgba(11,32,28,.05),0 10px 28px -10px rgba(11,32,28,.16);--pri:#0f766e;--pri2:#14b8a6;--pris:#d5f5ee;--prink:#115e59;
---bar:#0c3b35;--bar2:#e3f0ec;--barink:#ecfdf8;--yel:#f59e0b;--yink:#1c1203;
+--bg:#eef3fb;--g1:rgba(37,99,235,.13);--g2:rgba(245,158,11,.07);--card:#fff;--ink:#0b1630;--mute:#5b6b85;--line:#d9e2f1;--soft:#f5f8fd;
+--sh:0 1px 2px rgba(11,22,48,.05),0 10px 28px -10px rgba(11,22,48,.16);--pri:#1d4ed8;--pri2:#3b82f6;--pris:#dbeafe;--prink:#1e3a8a;
+--bar:#0f1f4b;--bar2:#e3ebf8;--barink:#eef4ff;--yel:#f59e0b;--yink:#1c1203;
 --ok:#059669;--ko:#dc2626;--wait:#d97706;--neu:#64748b}
-:root[data-theme=dark]{color-scheme:dark;--bg:#06110f;--g1:rgba(45,212,191,.13);--g2:rgba(251,191,36,.08);--card:#0e1d1a;--ink:#e6f4f0;--mute:#8aa59e;--line:#1d3632;--soft:#0b1816;
---sh:0 1px 2px rgba(0,0,0,.3),0 10px 30px -10px rgba(0,0,0,.6);--pri:#2dd4bf;--pri2:#5eead4;--pris:rgba(45,212,191,.12);--prink:#99f6e4;
---bar:#081a17;--bar2:#0e1d1a;--barink:#e6f4f0;--yel:#fbbf24;--ok:#34d399;--ko:#f87171;--wait:#fbbf24;--neu:#8aa59e}
+:root[data-theme=dark]{color-scheme:dark;--bg:#070d1c;--g1:rgba(59,130,246,.15);--g2:rgba(251,191,36,.07);--card:#0f1a30;--ink:#e8eefb;--mute:#8b9bbb;--line:#1e2d4d;--soft:#0b1426;
+--sh:0 1px 2px rgba(0,0,0,.3),0 10px 30px -10px rgba(0,0,0,.6);--pri:#60a5fa;--pri2:#93c5fd;--pris:rgba(96,165,250,.13);--prink:#bfdbfe;
+--bar:#0a1430;--bar2:#0f1a30;--barink:#e8eefb;--yel:#fbbf24;--ok:#34d399;--ko:#f87171;--wait:#fbbf24;--neu:#8b9bbb}
 *{box-sizing:border-box;min-width:0}
+#guida{position:fixed;inset:0;z-index:90;background:rgba(5,10,28,.5);display:flex;align-items:flex-end;justify-content:center;padding:14px;animation:gfade .2s}
+@media(min-width:761px){#guida{align-items:center}}
+@keyframes gfade{from{opacity:0}}
+#guida .gcard{width:100%;max-width:540px;background:var(--card);color:var(--ink);border-radius:22px;padding:20px 20px 16px;box-shadow:0 24px 60px -12px rgba(0,0,0,.45);border-top:5px solid var(--pri);max-height:88vh;overflow:auto}
+#guida .gtop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+#guida .gtag{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--pri)}
+#guida .gic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,var(--pri2),var(--pri));color:#fff;margin-bottom:10px}
+#guida .gic svg.i{width:28px;height:28px}
+#guida h2{margin:0 0 8px;font-size:23px;line-height:1.2}
+#guida .gtx{font-size:16px;line-height:1.55}
+#guida .gtx ul{margin:8px 0 0;padding-left:20px}#guida .gtx li{margin:4px 0}
+#guida .gdots{display:flex;gap:6px;margin:16px 0 12px}#guida .gdots i{height:6px;flex:1;border-radius:9px;background:var(--line)}#guida .gdots i.on{background:var(--pri)}
+#guida .acts{justify-content:space-between;margin:0}
 header.app{border-bottom:3px solid var(--yel)!important;box-shadow:0 6px 18px -10px rgba(0,0,0,.45)}
 header.app .in,header.app select{color:var(--ink)}
 .card{border-radius:20px!important}.btn{border-radius:12px}
@@ -156,7 +169,7 @@ body.auth #netbar{display:none}
 .lowbox>b{display:flex;align-items:center;gap:8px;color:var(--ko);margin-inline-end:6px}
 .lowi{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:6px 10px;cursor:pointer;font-weight:600}
 .lowi span{color:var(--ko)}.prod.low{border-color:color-mix(in srgb,var(--ko) 55%,transparent)}
-#lock{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:20px;background:radial-gradient(1100px 620px at 8% -12%,rgba(20,184,166,.34),transparent 62%),radial-gradient(900px 620px at 112% 112%,rgba(245,158,11,.22),transparent 62%),var(--bg)}
+#lock{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:20px;background:radial-gradient(1100px 620px at 8% -12%,rgba(37,99,235,.32),transparent 62%),radial-gradient(900px 620px at 112% 112%,rgba(245,158,11,.22),transparent 62%),var(--bg)}
 .in.pin{font-size:26px;letter-spacing:.4em;text-align:center}
 .ctc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
 .ctc .seg span{min-height:38px;padding:6px 12px;font-size:14px}
@@ -275,11 +288,11 @@ details.grp summary b{margin-inline-start:auto;font-family:var(--hf);font-size:2
 details.grp .sl{padding:0 16px 14px;display:flex;flex-wrap:wrap;gap:6px}
 details.grp code{background:var(--soft);padding:3px 8px;border-radius:6px;font-size:14px}
 body.auth header.app,body.auth #localbar{display:none}
-body.auth{background:radial-gradient(1100px 620px at 8% -12%,rgba(20,184,166,.34),transparent 62%),radial-gradient(900px 620px at 112% 112%,rgba(245,158,11,.22),transparent 62%),var(--bg);background-attachment:fixed}
+body.auth{background:radial-gradient(1100px 620px at 8% -12%,rgba(37,99,235,.32),transparent 62%),radial-gradient(900px 620px at 112% 112%,rgba(245,158,11,.22),transparent 62%),var(--bg);background-attachment:fixed}
 body.auth main{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:28px 16px calc(28px + env(safe-area-inset-bottom))}
-.authcard{width:min(420px,100%);background:var(--card);border:1px solid var(--line);border-radius:28px;padding:30px 26px;box-shadow:0 34px 70px -34px rgba(15,118,110,.5)}
+.authcard{width:min(420px,100%);background:var(--card);border:1px solid var(--line);border-radius:28px;padding:30px 26px;box-shadow:0 34px 70px -34px rgba(29,78,216,.5)}
 .authhead{text-align:center;margin-bottom:22px}
-.authlogo{width:104px;height:104px;border-radius:28px;overflow:hidden;margin:0 auto;box-shadow:0 22px 44px -16px rgba(15,118,110,.6)}
+.authlogo{width:104px;height:104px;border-radius:28px;overflow:hidden;margin:0 auto;box-shadow:0 22px 44px -16px rgba(29,78,216,.55)}
 .authlogo svg{width:100%;height:100%;display:block}
 .authhead h1{margin:16px 0 2px;font-size:40px;letter-spacing:-.03em}
 .authhead p{margin:0;color:var(--mute)}
@@ -304,7 +317,7 @@ body.auth main{min-height:100vh;min-height:100dvh;display:grid;place-items:cente
 </head>
 <body>
 <header class="app"><div class="wrap">
-  <a class="logo" href="#agenda"><span class="mk"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"> <defs> <linearGradient id="bgH" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14b8a6"/><stop offset=".55" stop-color="#0f766e"/><stop offset="1" stop-color="#0c3b35"/></linearGradient> <radialGradient id="glowH" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".35" stop-color="#fef3c7" stop-opacity=".55"/><stop offset="1" stop-color="#fef3c7" stop-opacity="0"/></radialGradient> <linearGradient id="shineH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient> </defs> <rect width="512" height="512" rx="112" fill="url(#bgH)"/> <rect width="512" height="512" rx="112" fill="url(#shineH)"/> <g fill="none" stroke-linecap="round"> <path d="M86 352 C170 352 186 176 256 176 S342 352 426 352" stroke="#fff" stroke-opacity=".18" stroke-width="58"/> <path d="M86 352 C170 352 186 176 256 176 S342 352 426 352" stroke="#fff" stroke-width="26"/> <path d="M86 392 C170 392 190 236 256 236 S342 392 426 392" stroke="#fcd34d" stroke-width="9" stroke-opacity=".9"/> <path d="M86 312 C170 312 182 128 256 128 S342 312 426 312" stroke="#99f6e4" stroke-width="9" stroke-opacity=".75"/> </g> <circle cx="256" cy="176" r="74" fill="url(#glowH)"/> <circle cx="256" cy="176" r="22" fill="#fff"/> <circle cx="148" cy="303" r="10" fill="#fff"/> <circle cx="364" cy="303" r="10" fill="#fff"/> </svg></span><span><b>FiberTeam</b><small>Pratiche e magazzino FTTH</small></span></a>
+  <a class="logo" href="#agenda"><span class="mk"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"> <defs> <linearGradient id="bgH" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset=".55" stop-color="#1d4ed8"/><stop offset="1" stop-color="#0f1f4b"/></linearGradient> <radialGradient id="glowH" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".35" stop-color="#fef3c7" stop-opacity=".55"/><stop offset="1" stop-color="#fef3c7" stop-opacity="0"/></radialGradient> <linearGradient id="shineH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient> </defs> <rect width="512" height="512" rx="112" fill="url(#bgH)"/> <rect width="512" height="512" rx="112" fill="url(#shineH)"/> <g fill="none" stroke-linecap="round"> <path d="M86 352 C170 352 186 176 256 176 S342 352 426 352" stroke="#fff" stroke-opacity=".18" stroke-width="58"/> <path d="M86 352 C170 352 186 176 256 176 S342 352 426 352" stroke="#fff" stroke-width="26"/> <path d="M86 392 C170 392 190 236 256 236 S342 392 426 392" stroke="#fcd34d" stroke-width="9" stroke-opacity=".9"/> <path d="M86 312 C170 312 182 128 256 128 S342 312 426 312" stroke="#bfdbfe" stroke-width="9" stroke-opacity=".75"/> </g> <circle cx="256" cy="176" r="74" fill="url(#glowH)"/> <circle cx="256" cy="176" r="22" fill="#fff"/> <circle cx="148" cy="303" r="10" fill="#fff"/> <circle cx="364" cy="303" r="10" fill="#fff"/> </svg></span><span><b>FiberTeam</b><small>Pratiche e magazzino FTTH</small></span></a>
   <nav id="tabs"></nav>
   <div class="hr"><span class="who" id="who">Caricamento…</span><button class="thm bell" id="bell" hidden aria-label="Notifiche"><svg class="i" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"/></svg><i hidden></i></button><a class="thm ft" href="https://napoltano.github.io/fiber-tools/" target="_blank" rel="noopener" title="FiberTools" aria-label="Apri FiberTools"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.1L3.6 17.1a1.8 1.8 0 0 0 2.6 2.6l5.7-5.7a4 4 0 0 0 5.1-5.4l-2.4 2.4-2.3-.6-.6-2.3z"/></svg><span>FiberTools</span></a><button class="thm" id="thm" aria-label="Cambia tema"></button></div>
 </div></header>
@@ -329,7 +342,7 @@ const FI=Object.fromEntries(F.map((f,i)=>[f.k,i]));
 const startMin=p=>{const t=(p.ora&&/^\d{1,2}:\d{2}/.test(p.ora)?p.ora:(F.find(x=>x.k===p.fascia)?.a||'99:99'));const [h,m]=t.split(':').map(Number);return h*60+m};
 const prCmp=(a,b)=>(a.data||'').localeCompare(b.data||'')||(!!a.offline-!!b.offline)||startMin(a)-startMin(b)||(a.ordine||'').localeCompare(b.ordine||'');
 let COMM=[],COMMC={};
-const CPAL=['#2563eb','#9333ea','#0891b2','#ea580c','#db2777','#65a30d','#ca8a04','#dc2626','#0c3b35','#475569'];
+const CPAL=['#2563eb','#9333ea','#0891b2','#ea580c','#db2777','#65a30d','#ca8a04','#dc2626','#0f1f4b','#475569'];
 function loadComm(){const l=(S.cfgMap.get('committenti')||{}).lista||[];COMM=l.map(x=>x.nome).filter(Boolean);COMMC=Object.fromEntries(l.map(x=>[x.nome,x.colore||'#64748b']))}
 const ccol=c=>COMMC[c]||'var(--neu)';
 const commOpts=(sel,ph)=>`<option value="">${ph||'Scegli il committente…'}</option>${COMM.map(c=>`<option value="${esc(c)}" ${sel===c?'selected':''}>${esc(c)}</option>`).join('')}${sel&&!COMM.includes(sel)?`<option value="${esc(sel)}" selected>${esc(sel)}</option>`:''}`;
@@ -386,7 +399,7 @@ const fascia=k=>F[FI[k]]||{a:'--:--',b:''};
 const sk=s=>'s-'+s.replace(/[^A-Za-z0-9_\-.:@+]/g,c=>'~'+c.charCodeAt(0).toString(16));
 const normS=s=>String(s||'').trim().toUpperCase();
 
-const LOGO='<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"> <defs> <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14b8a6"/><stop offset=".55" stop-color="#0f766e"/><stop offset="1" stop-color="#0c3b35"/></linearGradient> <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".35" stop-color="#fef3c7" stop-opacity=".55"/><stop offset="1" stop-color="#fef3c7" stop-opacity="0"/></radialGradient> <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient> </defs> <rect width="512" height="512" rx="112" fill="url(#bg)"/> <rect width="512" height="512" rx="112" fill="url(#shine)"/> <g fill="none" stroke-linecap="round"> <path d="M86 352 C170 352 186 176 256 176 S342 352 426 352" stroke="#fff" stroke-opacity=".18" stroke-width="58"/> <path d="M86 352 C170 352 186 176 256 176 S342 352 426 352" stroke="#fff" stroke-width="26"/> <path d="M86 392 C170 392 190 236 256 236 S342 392 426 392" stroke="#fcd34d" stroke-width="9" stroke-opacity=".9"/> <path d="M86 312 C170 312 182 128 256 128 S342 312 426 312" stroke="#99f6e4" stroke-width="9" stroke-opacity=".75"/> </g> <circle cx="256" cy="176" r="74" fill="url(#glow)"/> <circle cx="256" cy="176" r="22" fill="#fff"/> <circle cx="148" cy="303" r="10" fill="#fff"/> <circle cx="364" cy="303" r="10" fill="#fff"/> </svg>';
+const LOGO='<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"> <defs> <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset=".55" stop-color="#1d4ed8"/><stop offset="1" stop-color="#0f1f4b"/></linearGradient> <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".35" stop-color="#fef3c7" stop-opacity=".55"/><stop offset="1" stop-color="#fef3c7" stop-opacity="0"/></radialGradient> <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient> </defs> <rect width="512" height="512" rx="112" fill="url(#bg)"/> <rect width="512" height="512" rx="112" fill="url(#shine)"/> <g fill="none" stroke-linecap="round"> <path d="M86 352 C170 352 186 176 256 176 S342 352 426 352" stroke="#fff" stroke-opacity=".18" stroke-width="58"/> <path d="M86 352 C170 352 186 176 256 176 S342 352 426 352" stroke="#fff" stroke-width="26"/> <path d="M86 392 C170 392 190 236 256 236 S342 392 426 392" stroke="#fcd34d" stroke-width="9" stroke-opacity=".9"/> <path d="M86 312 C170 312 182 128 256 128 S342 312 426 312" stroke="#bfdbfe" stroke-width="9" stroke-opacity=".75"/> </g> <circle cx="256" cy="176" r="74" fill="url(#glow)"/> <circle cx="256" cy="176" r="22" fill="#fff"/> <circle cx="148" cy="303" r="10" fill="#fff"/> <circle cx="364" cy="303" r="10" fill="#fff"/> </svg>';
 let logoN=0;const logoSvg=()=>{const n='l'+(++logoN);return LOGO.replace(/id="(bg|glow|shine)"/g,'id="$1'+n+'"').replace(/url\(#(bg|glow|shine)\)/g,'url(#$1'+n+')')};
 const authHead=sub=>`<div class="authhead"><div class="authlogo">${logoSvg()}</div><h1>FiberTeam</h1><p>${sub||'Pratiche e magazzino FTTH'}</p></div>`;
 function setAuth(on){document.body.classList.toggle('auth',!!on);let t=document.getElementById('auththm');if(on&&!t){t=document.createElement('button');t.id='auththm';t.className='thm auththm';t.setAttribute('aria-label','Cambia tema');t.onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');document.body.appendChild(t);t.innerHTML=ic(document.documentElement.dataset.theme==='dark'?'sun':'moon')}else if(!on&&t)t.remove()}
@@ -493,12 +506,12 @@ addEventListener('hashchange',()=>{nfcStop();const v=location.hash.slice(1);if(v
 
 /* ---------- render ---------- */
 function render(){
-  tabs();const m=$('#main');
+  tabs();if(S.state==='ok'&&!S.gate)guideBtn();const m=$('#main');
   if(S.state==='nocl'||S.state==='nodb'){m.innerHTML=`<div class="card msg"><h3>Accedi per usare l'app</h3><p>L'app salva pratiche e magazzino in un archivio condiviso. Aprila dal link di Claude dopo aver effettuato l'accesso.</p></div>`;return}
   if(S.state!=='ok'){m.innerHTML='<p class="note">Caricamento…</p>';return}
   setAuth(!!S.gate);
   if(S.gate){m.innerHTML=accessHTML();bindAccess();return}
-  const v=S.view;
+  const v=S.view;guideCheck();
   if(v==='nuova'){if(!S.imp.def.data)S.imp.def.data=today();if(S.nuovaMode==='imp'&&!S.editId){m.innerHTML=nuovaTabs()+importHTML();bindNuovaTabs();bindImport()}else{m.innerHTML=(S.editId?'':nuovaTabs())+formHTML();if(!S.editId)bindNuovaTabs();bindForm()}}
   else if(v==='report'){m.innerHTML=reportHTML(false);bindReport();renderReport()}
   else if(v==='impostazioni'){m.innerHTML=impHTML();bindImp()}
@@ -2162,6 +2175,77 @@ function bindProfile(){
 }
 
 
+
+/* ---------- guida al primo accesso, diversa per ogni ruolo ---------- */
+const GUIDE_V=1;
+const GUIDE={
+ tecnico:[
+  [null,'user','Benvenuto in FiberTeam','In un minuto vedi come si lavora dal telefono: pratiche, materiale, chiusura dei lavori <b>Delivery</b> e <b>Assurance</b>.<ul><li><b>Delivery</b> = nuova attivazione.</li><li><b>Assurance</b> = guasto da riparare.</li></ul>'],
+  ['agenda','cal','Le tue pratiche','In <b>Le mie pratiche</b> trovi i lavori assegnati a te, divisi per giorno e fascia oraria.<ul><li>Il riquadro giallo <b>ANTICIPO</b> vuol dire: falla appena puoi.</li><li><b>Stesso PFS +2</b> ti avvisa che hai altri lavori sullo stesso armadio.</li></ul>'],
+  ['agenda','pin','Apri la pratica e parti','Tocca una pratica per vedere ordine, ID risorsa, telefono, PFS, permuta e splitter.<ul><li>Tocca l\'<b>indirizzo</b>: si apre il navigatore verso il cliente.</li><li>Tocca il <b>PFS</b>: il navigatore ti porta all\'armadio.</li><li>Con <b>Chiama</b> o <b>WhatsApp</b> avvisi il cliente con il messaggio già pronto.</li></ul>'],
+  ['materiale','box','Il tuo materiale','Prima di partire prendi ONT e modem in magazzino: i seriali passano <b>in carico a te</b>.<br>In <b>Il mio materiale</b> vedi sempre cosa hai con te e cosa hai già installato.'],
+  ['agenda','check','Chiudere una Delivery','Finito il lavoro premi <b>Completa</b>:<ul><li>scrivi <b>numero permuta</b> e <b>splitter</b> (obbligatori);</li><li><b>scansiona il codice a barre</b> dei seriali installati (ONT, modem);</li><li>aggiungi le foto: ID risorsa, impianto, caratterizzazione;</li><li>premi <b>Conferma completamento</b>.</li></ul>I seriali passano da “in carico a te” a “installato” sulla pratica.'],
+  ['agenda','chat','Chiudere un’Assurance','Sul guasto premi <b>Chiudi intervento</b>:<ul><li>scrivi nella <b>nota</b> cosa hai trovato e cosa hai fatto (obbligatoria);</li><li>scegli l\'esito: <b>Positiva</b>, <b>Negativa</b> o <b>Rimodulato</b>;</li><li>se rimoduli, indica il nuovo giorno e l\'ora concordata col cliente.</li></ul>'],
+  ['rfid','rfid','RFID dell’impianto','Ogni impianto ha il suo RFID. Scegli il committente dal menu a tendina e premi <b>Prelevo</b> sul codice che usi. Su Android puoi anche avvicinare il tag NFC.'],
+  [null,'help','Senza rete e con la voce','L\'app funziona anche <b>senza segnale</b>: quello che fai parte da solo quando torna la rete.<ul><li>Il <b>microfono</b> in basso è l\'assistente: puoi chiedere “che pratiche ho oggi?”.</li><li>In <b>Profilo</b> imposti il PIN del telefono.</li><li>Questa guida la riapri con il tasto <b>?</b> in alto.</li></ul>']],
+ admin:[
+  [null,'user','Benvenuto, amministratore','Gestisci tu la tua azienda: utenti, committenti, pratiche, magazzino e rendimenti. Vediamo da dove partire.'],
+  ['impostazioni','gear','Prima cosa: i committenti','In <b>Impostazioni → Committenti</b> aggiungi le ditte per cui lavorate, ognuna con un colore: compaiono nei menu a tendina di pratiche, magazzino e RFID.<br>Qui imposti anche il nome dell\'azienda per i messaggi ai clienti e il PIN dei telefoni.'],
+  ['tecnici','users','La tua squadra','In <b>Utenti</b>:<ul><li>manda il <b>link con il codice azienda</b>: i colleghi si registrano e tu li confermi;</li><li>oppure <b>crea tu l\'account</b> e consegni email e password.</li></ul>Ruoli: <b>Tecnico</b>, <b>Back office</b> (tutto tranne i rendimenti), <b>Ufficio</b>, <b>Magazziniere</b>, <b>Amministratore</b>.'],
+  ['nuova','plus','Creare le pratiche','In <b>Nuova pratica</b> scegli Delivery o Assurance, committente, rete, ordine, indirizzo e PFS (vedi subito l\'anteprima), giorno, fascia e tecnici.<br>Hai molte pratiche? Usa <b>Importa da Excel</b> o <b>Compila da foto</b>.'],
+  ['agenda','cal','Agenda e assegnazioni','In <b>Agenda</b> controlli ogni giorno cosa è da assegnare, assegnato o completato. Filtri per committente, tecnico e stato; dalla pratica assegni, rimoduli o modifichi.'],
+  ['magazzino','box','Magazzino a seriali','<ul><li><b>Carica</b>: scansioni i seriali per committente e prodotto.</li><li><b>Assegna ai tecnici</b> il materiale che portano via.</li><li><b>Rientro</b> e <b>Scarico</b> per resi e guasti.</li><li><b>Scorta minima</b>: l\'app ti avvisa quando manca materiale.</li></ul>'],
+  ['report','chart','Riepilogo e rendimenti','In <b>Riepilogo</b> vedi pratiche chiuse per tecnico e committente, percentuale di Assurance positive, rimodulazioni e materiale installato. In <b>Archivio</b> ritrovi tutte le pratiche chiuse.<br>La guida si riapre con il tasto <b>?</b> in alto.']],
+ ufficio:[
+  [null,'user','Benvenuto in FiberTeam','Lavori in ufficio: crei e assegni le pratiche, segui il magazzino e controlli i rendimenti.'],
+  ['nuova','plus','Creare le pratiche','In <b>Nuova pratica</b>: tipo (Delivery o Assurance), committente dal menu, rete, ordine, ID risorsa, indirizzo, PFS con anteprima, giorno, fascia e tecnici. Puoi anche <b>importare da Excel</b> o <b>compilare da foto</b> l\'ordine di lavoro.'],
+  ['agenda','cal','Seguire la giornata','In <b>Agenda</b> vedi cosa è da assegnare, in corso e completato. Apri una pratica per assegnarla, rimodularla o modificarla.'],
+  ['magazzino','box','Magazzino','Carica i seriali per committente, assegnali ai tecnici, registra rientri e scarichi. <b>Controlla seriale</b> ti dice dove si trova ogni pezzo.'],
+  ['rfid','rfid','RFID','Scegli il committente dal menu e aggiungi i codici RFID, scritti, scansionati o letti con NFC.'],
+  ['report','chart','Riepilogo','In <b>Riepilogo</b> trovi i rendimenti per tecnico e committente. In <b>Archivio</b> le pratiche chiuse.<br>La guida si riapre con il tasto <b>?</b> in alto.']],
+ backoffice:[
+  [null,'user','Benvenuto nel Back office','Sei il punto di appoggio di tutti: crei le pratiche, aiuti i tecnici sul campo e il magazzino.'],
+  ['nuova','plus','Creare le pratiche','In <b>Nuova pratica</b> inserisci tipo (Delivery o Assurance), committente dal menu, rete, ordine, indirizzo, PFS con anteprima, giorno, fascia e tecnici. Per tanti ordini usa <b>Importa da Excel</b> o <b>Compila da foto</b>.'],
+  ['agenda','cal','Aiutare i tecnici','In <b>Agenda</b> segui la giornata: assegni, rimoduli quando il cliente sposta l\'appuntamento, correggi i dati della pratica e richiami il cliente dalla scheda.'],
+  ['magazzino','box','Aiutare il magazzino','In <b>Magazzino</b> carichi i seriali, li assegni ai tecnici e registri rientri e scarichi. Con <b>Controlla seriale</b> scopri subito dove si trova un pezzo.'],
+  ['rfid','rfid','RFID e credenziali','In <b>RFID</b> scegli il committente dal menu e gestisci i codici. In <b>Credenziali</b> trovi gli accessi ai portali dei committenti.'],
+  ['archivio','arch','Archivio','In <b>Archivio</b> ritrovi le pratiche chiuse con foto e seriali installati.<br>La guida si riapre con il tasto <b>?</b> in alto.']],
+ magazziniere:[
+  [null,'user','Benvenuto in magazzino','Gestisci il materiale a seriale: ogni ONT e modem si segue dal carico all\'installazione.'],
+  ['magazzino','box','Caricare il materiale','In <b>Magazzino → Carica</b> scegli committente e prodotto, poi <b>scansiona tutti i seriali</b> della fornitura: diventano la giacenza.'],
+  ['magazzino','users','Dare il materiale ai tecnici','In <b>Assegna ai tecnici</b> scegli il tecnico e scansiona i pezzi che porta via: passano in carico a lui finché non li installa.'],
+  ['magazzino','check','Rientri, scarichi e controlli','<ul><li><b>Rientro</b>: il tecnico riporta un pezzo, buono o difettoso.</li><li><b>Scarico</b>: reso al committente, guasto, smarrito.</li><li><b>Controlla seriale</b>: scansioni uno scaffale e vedi stato e posizione di ogni pezzo.</li></ul>'],
+  ['rfid','rfid','RFID','Scegli il committente dal menu e aggiungi i codici RFID: scritti, scansionati o letti con NFC.<br>La guida si riapre con il tasto <b>?</b> in alto.']],
+ gestore:[
+  [null,'user','Pannello del gestore','Da qui vendi e gestisci FiberTeam: ogni azienda cliente ha utenti, pratiche e magazzino separati.'],
+  [null,'plus','Crea un’azienda','Con <b>Nuova azienda</b> inserisci nome, amministratore, email e password. Alla fine copi le <b>credenziali da consegnare</b>, con il codice per far registrare i colleghi.'],
+  [null,'folder','Entra e controlla','Con <b>Entra</b> lavori dentro un\'azienda come amministratore; con <b>Aziende</b> nel menu torni qui.<br><b>Sospendi</b> blocca gli accessi senza perdere i dati; <b>Nuova password</b> ripristina un utente.']]
+};
+const GI={check:'<path d="M5 12.5 10 17 19 7"/>',chat:'<path d="M4 5h16v11H8l-4 4z"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/>'};
+const gIcon=k=>GI[k]?`<svg class="i" viewBox="0 0 24 24">${GI[k]}</svg>`:ic(k);
+const guideRole=()=>S.super&&(!S.az||S.view==='aziende')?'gestore':S.isOwner?'admin':(GUIDE[S.role]?S.role:'tecnico');
+let GS=null;
+function guideCheck(){if(GS||S.guideDone||S.gate||!S.me||S.local)return;
+  if(S.super){if(!S.az&&!LS.get('fiberteam-guida-gestore')){S.guideDone=true;setTimeout(()=>openGuide('gestore'),700)}return}
+  if(!S.loaded.tec)return;const t=S.tec.get(S.me);if(!t)return;S.guideDone=true;if((+t.guida||0)>=GUIDE_V||+LS.get('fiberteam-guida:'+S.me)>=GUIDE_V)return;setTimeout(()=>openGuide(),700)}
+function openGuide(r){r=r||guideRole();GS={r,i:0};paintGuide()}
+function paintGuide(){let el=$('#guida');if(!GS){if(el)el.remove();return}
+  const st=GUIDE[GS.r],[v,icn,ti,tx]=st[GS.i],nome=(S.tec.get(S.me)?.nome||'').split(' ')[0];
+  if(v&&views().includes(v)&&S.view!==v)show(v);
+  if(!el){el=document.createElement('div');el.id='guida';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');document.body.appendChild(el);
+    el.onclick=e=>{const t=e.target;if(t.closest('[data-gnext]')){if(GS.i<GUIDE[GS.r].length-1){GS.i++;paintGuide()}else closeGuide()}else if(t.closest('[data-gprev]')){if(GS.i>0){GS.i--;paintGuide()}}else if(t.closest('[data-gx]'))closeGuide()}}
+  const last=GS.i===st.length-1,lab={tecnico:'Guida tecnico',admin:'Guida amministratore',ufficio:'Guida ufficio',backoffice:'Guida back office',magazziniere:'Guida magazzino',gestore:'Guida gestore'}[GS.r];
+  el.innerHTML=`<div class="gcard"><div class="gtop"><span class="gtag">${lab} · ${GS.i+1} di ${st.length}</span><button type="button" class="lnk" data-gx>${last?'Chiudi':'Salta la guida'}</button></div>
+   <div class="gic">${gIcon(icn)}</div><h2>${GS.i===0&&nome&&GS.r!=='gestore'?esc(ti)+', '+esc(nome):esc(ti)}</h2><div class="gtx">${tx}</div>
+   <div class="gdots">${st.map((x,k)=>`<i class="${k<=GS.i?'on':''}"></i>`).join('')}</div>
+   <div class="acts"><button type="button" class="btn" data-gprev ${GS.i?'':'style="visibility:hidden"'}>Indietro</button><button type="button" class="btn yel" data-gnext>${last?'Ho capito, iniziamo':'Avanti'}</button></div></div>`;
+  el.querySelector('[data-gnext]').focus()}
+function closeGuide(){const r=GS&&GS.r;GS=null;paintGuide();
+  if(r==='gestore'){LS.set('fiberteam-guida-gestore','1');return}
+  LS.set('fiberteam-guida:'+S.me,String(GUIDE_V));const t=S.tec.get(S.me);if(t&&(+t.guida||0)<GUIDE_V)S.db.doc('tecnici/'+S.me).set({...t,guida:GUIDE_V}).catch(()=>{})}
+document.addEventListener('keydown',e=>{if(GS&&e.key==='Escape')closeGuide()});
+function guideBtn(){const hr=$('.hr');if(!hr||$('#gbtn'))return;const b=document.createElement('button');b.id='gbtn';b.className='thm';b.title='Guida';b.setAttribute('aria-label','Apri la guida');b.innerHTML=gIcon('help');b.onclick=()=>openGuide();hr.insertBefore(b,hr.firstChild)}
+
 /* ---------- più aziende: gestore, inviti, utenti ---------- */
 const regCode=()=>{try{const c=new URLSearchParams(location.search).get('codice');if(c)LS.set('fiberteam-codice',c.toUpperCase());return (c||LS.get('fiberteam-codice')||'').toUpperCase()}catch(e){return ''}};
 const genPw=()=>{const A='abcdefghjkmnpqrstuvwxyz23456789',r=crypto.getRandomValues(new Uint32Array(10));let x='';for(const n of r)x+=A[n%A.length];return x.slice(0,5)+'-'+x.slice(5)};
@@ -2173,7 +2257,7 @@ let AZ=null;
 async function loadAz(){try{const r=await S.call('aziende',{});AZ=r.items;const b=$('#azp');if(b)b.innerHTML=azHTML()}catch(x){const b=$('#azp');if(b)b.innerHTML=`<p class="err">${esc(x.message)}</p>`}}
 function superHome(){S.state='ok';setAuth(false);$('#tabs').innerHTML='';$('#who').textContent='Gestore';const ls=document.querySelector('.logo small');if(ls)ls.textContent='Pannello del gestore';
   const hr=$('.hr');if(hr&&!$('#azout')){const b=document.createElement('button');b.id='azout';b.className='thm';b.title='Esci';b.setAttribute('aria-label','Esci');b.innerHTML='<svg class="i" viewBox="0 0 24 24"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h11"/></svg>';b.onclick=logout;hr.appendChild(b)}
-  $('#main').innerHTML='<div id="azp"><p class="note">Carico le aziende…</p></div>';loadAz()}
+  $('#main').innerHTML='<div id="azp"><p class="note">Carico le aziende…</p></div>';loadAz();guideBtn();if(!LS.get('fiberteam-guida-gestore'))setTimeout(()=>openGuide('gestore'),900)}
 function azHTML(){const l=AZ||[];
   return `<div class="ph"><div><h1>Aziende</h1><div class="sub" style="text-transform:none">Sei il gestore di FiberTeam: ogni azienda ha utenti, pratiche e magazzino separati.${S.az?` Ora sei dentro <b>${esc(S.azNome)}</b>.`:' Scegli un\'azienda per entrarci.'}</div></div>${S.az?`<div class="sp"><button class="btn" data-azgo="">Torna al pannello</button></div>`:''}</div>
   <div class="grid2" style="align-items:start">
@@ -2186,22 +2270,23 @@ function azHTML(){const l=AZ||[];
    <label class="f">Nome e cognome dell'amministratore<input class="in" name="nomeAdmin" placeholder="Es. Mario Rossi"></label>
    <label class="f">Email dell'amministratore<input class="in" name="email" type="email" autocapitalize="off" spellcheck="false"></label>
    <label class="f">Password iniziale<span class="cmrow" style="margin:0"><input class="in" name="password" value="${genPw()}" autocomplete="off" spellcheck="false"><button type="button" class="btn sm" data-genpw>Genera</button></span></label>
-   <div class="err" id="azerr"></div><div class="acts"><button class="btn yel" type="submit">${ic('plus')}Crea azienda</button></div><div id="azcred"></div></form></div>`}
+   <div class="err" id="azerr"></div><div class="acts"><button class="btn yel" type="submit">${ic('plus')}Crea azienda</button></div><div id="azcred">${S.lastAzCred?credBox(S.lastAzCred):''}</div></form></div>`}
 async function azDo(o,msg){try{await S.call('modAzienda',o);toast(msg);await loadAz()}catch(x){toast(x.message)}}
-function invHTML(){if(!S.remote||!S.canApprove)return '';const c=S.codice;
+function invHTML(){if(!S.remote||!S.canApprove)return '';const c=S.codice,d=S.cuDraft||(S.cuDraft={nome:'',email:'',password:genPw(),ruolo:'tecnico'});
   return `<div class="grid2" style="align-items:start;margin-bottom:16px"><div class="card"><h3>Fai registrare i colleghi</h3><p class="note" style="margin-top:-4px">Manda il link: si registrano con il codice di ${esc(S.azNome||'questa azienda')} e poi li confermi qui sotto scegliendo il ruolo.</p>${c?`<div style="font:700 24px/1.2 ui-monospace,monospace;letter-spacing:.14em;margin:6px 0 10px">${esc(c)}</div><div class="acts"><button class="btn sm yel" data-cpy="${esc(appLink(c))}">Copia link</button>${navigator.share?`<button class="btn sm" data-shr="${esc('Registrati su FiberTeam per '+(S.azNome||'la nostra azienda')+': '+appLink(c))}">Condividi</button>`:''}<button class="btn sm" data-newcod>Nuovo codice</button></div>`:'<p class="note">Codice non disponibile.</p>'}</div>
   <form class="card" id="cuf" novalidate><h3>Crea un utente</h3><p class="note" style="margin-top:-4px">Oppure crei tu l'account e consegni email e password: è già attivo.</p>
-   <label class="f">Nome e cognome<input class="in" name="nome"></label><label class="f">Email<input class="in" name="email" type="email" autocapitalize="off" spellcheck="false"></label>
-   <div class="grid2"><label class="f">Password<input class="in" name="password" value="${genPw()}" autocomplete="off" spellcheck="false"></label><label class="f">Ruolo<select class="in" name="ruolo">${Object.entries(RUOLI).map(([k,l])=>`<option value="${k}" ${k==='tecnico'?'selected':''}>${l}</option>`).join('')}</select></label></div>
-   <div class="err" id="cuerr"></div><div class="acts"><button class="btn yel" type="submit">${ic('plus')}Crea utente</button></div><div id="cucred"></div></form></div>`}
-function bindUt(){const f=$('#cuf');if(!f)return;f.onsubmit=async e=>{e.preventDefault();const fd=new FormData(f),g=k=>String(fd.get(k)||'').trim(),er=$('#cuerr');er.textContent='';
+   <label class="f">Nome e cognome<input class="in" name="nome" value="${esc(d.nome)}"></label><label class="f">Email<input class="in" name="email" type="email" autocapitalize="off" spellcheck="false" value="${esc(d.email)}"></label>
+   <div class="grid2"><label class="f">Password<input class="in" name="password" value="${esc(d.password)}" autocomplete="off" spellcheck="false"></label><label class="f">Ruolo<select class="in" name="ruolo">${Object.entries(RUOLI).map(([k,l])=>`<option value="${k}" ${k===d.ruolo?'selected':''}>${l}</option>`).join('')}</select></label></div>
+   <div class="err" id="cuerr"></div><div class="acts"><button class="btn yel" type="submit">${ic('plus')}Crea utente</button></div><div id="cucred">${S.lastCred?credBox(S.lastCred)+'<button type="button" class="lnk" data-credok style="margin-top:6px">Ho consegnato le credenziali, nascondi</button>':''}</div></form></div>`}
+function bindUt(){const f=$('#cuf');if(!f)return;f.oninput=f.onchange=()=>{const fd=new FormData(f);S.cuDraft={nome:String(fd.get('nome')||''),email:String(fd.get('email')||''),password:String(fd.get('password')||''),ruolo:String(fd.get('ruolo')||'tecnico')}};f.onsubmit=async e=>{e.preventDefault();const fd=new FormData(f),g=k=>String(fd.get(k)||'').trim(),er=$('#cuerr');er.textContent='';
   if(!g('nome')||!g('email')){er.textContent='Scrivi nome ed email.';return}const b=f.querySelector('button[type=submit]');b.disabled=true;
-  try{await S.call('creaUtente',{nome:g('nome'),email:g('email'),password:g('password'),ruolo:g('ruolo')});$('#cucred').innerHTML=credBox({azienda:S.azNome,email:g('email').toLowerCase(),password:g('password')});f.elements.nome.value='';f.elements.email.value='';f.elements.password.value=genPw();play('ok');toast('Utente creato: compare nell\'elenco fra pochi secondi')}
+  try{await S.call('creaUtente',{nome:g('nome'),email:g('email'),password:g('password'),ruolo:g('ruolo')});S.lastCred={azienda:S.azNome,email:g('email').toLowerCase(),password:g('password'),nome:g('nome')};S.cuDraft=null;const fr=$('#cuf');if(fr){$('#cucred').innerHTML=credBox(S.lastCred)+'<button type="button" class="lnk" data-credok style="margin-top:6px">Ho consegnato le credenziali, nascondi</button>';fr.elements.nome.value='';fr.elements.email.value='';fr.elements.password.value=(S.cuDraft={nome:'',email:'',password:genPw(),ruolo:g('ruolo')}).password}play('ok');toast('Utente creato: compare nell\'elenco fra pochi secondi')}
   catch(x){er.textContent=errText(x)}finally{b.disabled=false}}}
 document.addEventListener('click',async e=>{const t=e.target;if(!t.closest)return;
   const cp=t.closest('[data-cpy]');if(cp){copyTxt(cp.dataset.cpy);return}
   const sh=t.closest('[data-shr]');if(sh){try{await navigator.share({text:sh.dataset.shr})}catch(x){}return}
-  if(t.closest('[data-genpw]')){const i=t.closest('form')?.querySelector('[name=password]');if(i)i.value=genPw();return}
+  if(t.closest('[data-credok]')){S.lastCred=null;const c=$('#cucred');if(c)c.innerHTML='';return}
+  if(t.closest('[data-genpw]')){const i=t.closest('form')?.querySelector('[name=password]');if(i){i.value=genPw();i.dispatchEvent(new Event('input',{bubbles:true}))}return}
   const go=t.closest('[data-azgo]');if(go){LS.set('fiberteam-az',go.dataset.azgo||null);location.hash='';location.reload();return}
   const on=t.closest('[data-azon]');if(on){if(on.dataset.v==='0'&&!confirm('Sospendere questa azienda? I suoi utenti non potranno entrare finché non la riattivi. I dati restano salvati.'))return;await azDo({id:on.dataset.azon,attiva:on.dataset.v==='1'},on.dataset.v==='1'?'Azienda riattivata':'Azienda sospesa');return}
   const rn=t.closest('[data-azren]');if(rn){const a=(AZ||[]).find(x=>x.id===rn.dataset.azren);const n=prompt('Nuovo nome dell\'azienda',a?.nome||'');if(n&&n.trim())await azDo({id:rn.dataset.azren,nome:n.trim()},'Nome cambiato');return}
@@ -2212,7 +2297,7 @@ document.addEventListener('click',async e=>{const t=e.target;if(!t.closest)retur
 document.addEventListener('submit',async e=>{if(e.target.id!=='azf')return;e.preventDefault();const f=e.target,fd=new FormData(f),g=k=>String(fd.get(k)||'').trim(),er=$('#azerr');er.textContent='';
   if(!g('nome')){er.textContent='Scrivi il nome dell\'azienda.';return}if(!g('email')){er.textContent='Scrivi l\'email dell\'amministratore.';return}
   const b=f.querySelector('button[type=submit]');b.disabled=true;b.textContent='Creo l\'azienda…';
-  try{const r=await S.call('creaAzienda',{nome:g('nome'),nomeAdmin:g('nomeAdmin'),email:g('email'),password:g('password')});const cred=credBox({azienda:r.nome,email:r.email,password:g('password'),codice:r.codice});await loadAz();const c=$('#azcred');if(c)c.innerHTML=cred;play('ok');toast('Azienda creata')}
+  try{const r=await S.call('creaAzienda',{nome:g('nome'),nomeAdmin:g('nomeAdmin'),email:g('email'),password:g('password')});S.lastAzCred={azienda:r.nome,email:r.email,password:g('password'),codice:r.codice};await loadAz();play('ok');toast('Azienda creata')}
   catch(x){er.textContent=x.message;b.disabled=false;b.innerHTML=ic('plus')+'Crea azienda'}});
 
 /* ---------- modalità Google (foglio + Apps Script, es. GitHub Pages) ---------- */
