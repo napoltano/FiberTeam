@@ -106,6 +106,7 @@ textarea.in{min-height:96px;resize:vertical}
 .when span{font-size:16px;color:var(--mute)}
 .row.st-libera .when{background:color-mix(in srgb,var(--ko) 13%,transparent)}
 .row.st-fatta .when{background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.row.ex-pos .when{background:#16a34a;color:#fff}.row.ex-neg .when{background:#dc2626;color:#fff}.row.ex-rim .when{background:#facc15;color:#422006}.row[class*=ex-] .when span{color:inherit;opacity:.9}.when .exl{display:block;font-style:normal;font-size:11px;font-weight:800;letter-spacing:.06em;margin-top:6px;font-family:var(--bf,inherit)}
 .chev{color:var(--mute);font-size:24px}
 .top2{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:3px}
 .tag{font-size:12.5px;font-weight:700;color:#fff;padding:2px 9px;border-radius:6px}
@@ -113,6 +114,16 @@ textarea.in{min-height:96px;resize:vertical}
 .seg.tipo input:checked+span.k-Assurance{background:#d13a2f;border-color:#d13a2f;color:#fff}
 .pill.pfsp{background:color-mix(in srgb,var(--pri) 16%,transparent);color:var(--pri);display:inline-flex;align-items:center;gap:4px}.pill.pfsp .i{width:14px;height:14px}
 .samepfs{border:1px solid var(--pri);border-radius:14px;padding:12px 14px;margin-top:14px}.samepfs h4{margin:0 0 6px;display:flex;align-items:center;gap:6px;font-size:16px}.samepfs h4 .i{width:18px;height:18px;color:var(--pri)}.sprow{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 0;border-top:1px dashed var(--line)}.spi{flex:1 1 220px;min-width:0;font-size:14px}.spi .tag,.spi .pill{margin-left:4px}
+.invbox{border:1px solid var(--pri);border-radius:12px;padding:12px;margin-top:12px}.invurl{word-break:break-all;font-size:13px;margin:6px 0;padding:8px;border-radius:8px;background:var(--soft)}.invrow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 0;border-top:1px dashed var(--line)}.btn.wa{background:#25d366;border-color:#25d366;color:#fff}
+.essbox{border:1px dashed var(--pri);border-radius:12px;padding:10px 12px;margin-top:14px}.esspre{margin:6px 0 10px;white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;line-height:1.5}
+.mchips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.mchip2{display:inline-flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}.mchip2 .i{width:18px;height:18px;color:var(--pri)}.mchip2 b{min-width:24px;padding:1px 7px;border-radius:999px;background:color-mix(in srgb,var(--pri) 15%,transparent);color:var(--pri);font-size:13px;text-align:center}.mchip2.on{border:2px solid var(--pri);padding:9px 11px;background:color-mix(in srgb,var(--pri) 8%,var(--card))}
+.selbar{position:sticky;top:calc(var(--hdr,120px) + 4px);z-index:6;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 12px;margin-bottom:12px;border-radius:14px;background:var(--card);border:2px solid var(--pri);box-shadow:var(--sh)}.selbar .note{flex:1 1 160px}
+.row.selmode{position:relative;padding-left:46px;user-select:none;-webkit-user-select:none}.row .selck{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:7px;border:2px solid var(--line);display:grid;place-items:center;background:var(--card)}.row .selck .i{width:16px;height:16px}.row.picked{outline:2px solid var(--pri);outline-offset:-2px}.row.picked .selck{background:var(--pri);border-color:var(--pri);color:#fff}
+article.row[data-open]{-webkit-touch-callout:none}
+.carline{margin-top:6px}.carbtn{font-size:13px;padding:5px 10px}.carbtn .i{width:15px;height:15px}.pill.carp{border:0;cursor:pointer;display:inline-flex;white-space:normal;line-height:1.3;align-items:center;gap:5px;background:color-mix(in srgb,var(--pri) 15%,transparent);color:var(--pri);font:inherit;font-size:13px;font-weight:600;padding:4px 10px;max-width:100%;text-align:left}.pill.carp .i{width:15px;height:15px;flex:none}
+.caropt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;margin-bottom:6px;cursor:pointer}.caropt.on{border:2px solid var(--pri);padding:9px 11px}.caropt .i{width:18px;height:18px;flex:none;color:var(--pri)}.caropt .ct{flex:1;min-width:0;display:flex;flex-direction:column}.caropt .ct span{font-size:13px;color:var(--mute);font-family:ui-monospace,Menlo,monospace}
+.carwarn{display:flex;gap:8px;align-items:flex-start;margin-top:10px;padding:8px 10px;border-radius:10px;background:#fef3c7;color:#92400e;font-size:14px}.carwarn .i{width:18px;height:18px;flex:none}
+.carbox{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:14px}.carhd{display:flex;align-items:center;gap:6px;margin-bottom:6px;color:var(--pri)}.carhd .i{width:18px;height:18px}.carlog{margin-top:8px;font-size:13px;color:var(--mute)}.carlog summary{cursor:pointer}.carlog div{padding:3px 0}
 .offh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0 8px;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,#64748b 14%,transparent);border:1px dashed #64748b;font-size:14px}.offh .i{width:18px;height:18px}.offh span{color:var(--mute)}.pill.offp{background:#475569;color:#fff}
 .antib{grid-column:1/-1;background:var(--yel);color:var(--yink);font-weight:700;font-size:14px;border-radius:8px;padding:6px 10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:-2px -2px 2px}
 .antib b{font-family:var(--hf);font-size:18px;letter-spacing:.06em}
@@ -384,6 +395,10 @@ const IC={
  key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l8.5-8.5M16.5 6.5l2.5 2.5M14.5 8.5l2 2"/>',
  x:'<path d="M6 6l12 12M18 6 6 18"/>',
  wifioff:'<path d="M2 9a15 15 0 0 1 6-3.3M22 9a15 15 0 0 0-10-4M5.5 12.5a10 10 0 0 1 3.5-2M18.5 12.5a10 10 0 0 0-3-1.8M9 16a5 5 0 0 1 6 0M3 3l18 18"/><circle cx="12" cy="19.5" r="1"/>',
+ usercheck:'<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15.5 12.5l2 2 4-4"/>',
+ hand:'<path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12M11 11V4.5a1.5 1.5 0 0 1 3 0V12M14 11V5.5a1.5 1.5 0 0 1 3 0V13M17 9.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1.5a6 6 0 0 1-5-2.7L4 13.5a1.5 1.5 0 0 1 2.5-1.6L8 14"/>',
+ alert:'<path d="M12 4 2.5 20h19L12 4z"/><path d="M12 10v4M12 17.5h.01"/>',
+ copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/>',
  folder:'<path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.5h8.5A1.5 1.5 0 0 1 21 9v9.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/>',
  wifi:'<path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.5" r="1"/>',
  ont:'<rect x="3" y="12" width="18" height="8" rx="2"/><path d="M7 16h.01M10.5 16h.01M14 16h3M12 12V4M9 6.5 12 4l3 2.5"/>'};
@@ -416,10 +431,54 @@ const S={db:null,user:null,assets:null,admin:false,me:null,state:'load',
   pr:new Map(),es:new Map(),tec:new Map(),pd:new Map(),un:new Map(),rf:new Map(),rfv:{comm:'',f:'liberi',q:''},cr:new Map(),crv:{az:'',q:'',show:new Set()},
   loaded:{pr:false,es:false,tec:false,pd:false,un:false,pfsx:false,ro:false,cfg:false,rf:false,cr:false},pfs:new Map(),pfsDocs:new Map(),roles:new Map(),cfgMap:new Map(),cfg:{},role:null,gate:undefined,boss:false,isOwner:false,canApprove:false,forceReg:false,pfsBase:new Map(),pfsImp:new Map(),pfsBaseAt:'',pfsBaseState:'load',slow:false,err:null,
   view:'agenda',editId:null,f:{range:'oggi',day:'',stato:'',comm:'',tipo:'',tec:'',q:''},
-  mag:{tab:'prodotti',prod:null,pst:'',pq:'',q:'',mode:'ser',comm:'',lastComm:''},ar:{q:'',mese:'',tipo:'',comm:'',tec:''},rep:{per:'mese',ref:new Date().toISOString().slice(0,10),comm:'',tipo:'',tec:''},repMine:false,imp:{txt:'',rows:null,skip:true,def:{tipo:'',comm:'',rete:'',data:'',fascia:'',tec:''}},nuovaMode:'one',modal:null,up:null,dupOk:null,needReg:null,busy:false};
+  mag:{tab:'prodotti',prod:null,pst:'',pq:'',q:'',mode:'modem',comm:'',lastComm:''},ar:{q:'',mese:'',tipo:'',comm:'',tec:''},rep:{per:'mese',ref:new Date().toISOString().slice(0,10),comm:'',tipo:'',tec:''},repMine:false,imp:{txt:'',rows:null,skip:true,def:{tipo:'',comm:'',rete:'',data:'',fascia:'',tec:''}},nuovaMode:'one',modal:null,up:null,dupOk:null,needReg:null,busy:false};
 
 const tecsOf=p=>Array.isArray(p?.tecnici)?p.tecnici:(p?.tecnicoId?[p.tecnicoId]:[]);
 const statoOf=(id,p)=>S.es.has(id)?'fatta':(tecsOf(p).length?'assegnata':'libera');
+const carOf=p=>p&&p.carico&&(p.carico.utente||p.carico.testo)?p.carico:null;
+const carLab=c=>c?(c.utente||c.testo||'')+(c.titolo?` (${c.titolo})`:''):'';
+const carKey=c=>String(c.utente||c.testo||'').trim().toLowerCase()+'|'+String(c.titolo||'').trim().toLowerCase();
+const carCan=p=>S.admin||tecsOf(p).includes(S.me);
+const carDup=(id,c)=>c?[...S.pr].filter(([i,q])=>i!==id&&!S.es.has(i)&&carOf(q)&&carKey(q.carico)===carKey(c)).sort((a,b)=>prCmp(a[1],b[1])):[];
+const hhmm=iso=>{try{return new Date(iso).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}catch(e){return ''}};
+const carWhen=c=>{if(!c||!c.at)return '';const d=c.at.slice(0,10);return (d===today()?'oggi':dmy(d))+' '+hhmm(c.at)};
+const LCK=comm=>'fiberteam-lastcred:'+(S.me||'')+':'+(comm||'');
+function carRowHTML(id,p,st){if(st==='fatta')return carOf(p)?`<div class="carline"><span class="pill carp">${ic('usercheck')}In carico · ${esc(carLab(p.carico))}</span></div>`:'';if(!carCan(p))return '';const c=carOf(p);
+  return `<div class="carline">${c?`<button type="button" class="pill carp" data-carico="${esc(id)}" title="Cambia presa in carico">${ic('usercheck')}In carico · ${esc(carLab(c))} · ${esc((tecName(c.by)||'').split(' ')[0])} ${esc(hhmm(c.at))}</button>`:`<button type="button" class="btn sm carbtn" data-carico="${esc(id)}">${ic('hand')}Presa in carico</button>`}</div>`}
+async function carSave(id,c,azione){const p=S.pr.get(id);if(!p)return;const now=new Date().toISOString();const log=[...(p.carichiLog||[]),{azione,utente:c?c.utente||c.testo||'':'',titolo:c?.titolo||'',by:S.me||'',at:now}].slice(-30);
+  const val=c?{cred:c.cred||'',utente:c.utente||'',titolo:c.titolo||'',testo:c.testo||'',by:S.me||'',at:now}:null;
+  await S.db.doc('pratiche/'+id).update({carico:val,carichiLog:log});if(c){try{localStorage.setItem(LCK(p.committente),JSON.stringify({cred:c.cred||'',utente:c.utente||'',titolo:c.titolo||'',testo:c.testo||''}))}catch(e){}}}
+function carOpts(p){const l=[...S.cr].filter(([cid,c])=>cid!=='aziende'&&c.azienda===p.committente&&c.utente);let last=null;try{last=JSON.parse(localStorage.getItem(LCK(p.committente))||'null')}catch(e){}
+  const cur=carOf(p);const key=o=>(o.utente||o.testo||'').toLowerCase()+'|'+(o.titolo||'').toLowerCase();
+  const items=l.map(([cid,c])=>({cred:cid,utente:c.utente,titolo:c.titolo||''}));
+  if(last&&(last.testo||last.utente)&&!items.some(o=>key(o)===key(last)))items.unshift({...last,mine:1});
+  items.sort((a,b)=>(last&&key(b)===key(last))-(last&&key(a)===key(last)));
+  return {items,last,cur,key}}
+function carModalHTML(M){const p=S.pr.get(M.id)||{};const {items,last,cur,key}=carOpts(p);const sel=M.sel!=null?M.sel:(cur?items.findIndex(o=>key(o)===carKey(cur)):(items.length?0:-1));
+  const pick=sel>=0?items[sel]:(M.free?{testo:M.free}:null);const dup=pick?carDup(M.id,{utente:pick.utente,testo:pick.testo,titolo:pick.titolo}):[];
+  return `<h3>Presa in carico con</h3><div class="note">Ordine ${esc(p.ordine||'—')} · ${esc(p.committente||'')}${p.indirizzo?' · '+esc(p.indirizzo):''}</div>
+   <div style="margin-top:12px">${items.map((o,i)=>`<button type="button" class="caropt ${i===sel?'on':''}" data-carsel="${i}">${ic('key')}<span class="ct"><b>${esc(o.titolo||'Credenziale')}</b><span>${esc(o.utente||o.testo)}</span></span>${last&&key(o)===key(last)?'<span class="pill ok">Ultima usata</span>':''}</button>`).join('')||`<p class="note">Nessuna credenziale salvata per ${esc(p.committente||'questo committente')}${S.boss?': puoi aggiungerle nella sezione Credenziali.':'.'} Scrivila qui sotto.</p>`}
+   <label class="f" style="margin-top:8px">Oppure scrivila tu<input class="in" id="carfree" value="${esc(M.free||'')}" placeholder="Es. ID tecnico 4471, utenza di Paolo" autocomplete="off"></label></div>
+   ${dup.length?`<div class="carwarn">${ic('alert')}<span><b>${esc(carLab(pick))}</b> ha già in carico ${dup.length===1?'l\'ordine':'gli ordini'} ${dup.slice(0,3).map(([,q])=>esc(q.ordine||q.indirizzo||'')).join(', ')}${dup.length>3?'…':''}, non ancora ${dup.length===1?'chiuso':'chiusi'}.</span></div>`:''}
+   <div class="err" id="carerr"></div>
+   <div class="acts"><button type="button" class="btn yel" data-carok>Conferma</button>${cur?'<button type="button" class="btn dng" data-cardel>Togli presa in carico</button>':''}<button type="button" class="btn" data-close>Annulla</button></div>`}
+document.addEventListener('click',async e=>{const t=e.target;
+  const b=t.closest('[data-carico]');if(b){e.preventDefault();e.stopPropagation();S.modal={type:'carico',id:b.dataset.carico,back:S.modal&&S.modal.type==='detail'?S.modal.id:null};renderModal();return}
+  if(!S.modal||S.modal.type!=='carico')return;const M=S.modal;
+  const o=t.closest('[data-carsel]');if(o){M.sel=+o.dataset.carsel;M.free='';renderModal();return}
+  if(t.closest('[data-carok]')){const p=S.pr.get(M.id);const {items}=carOpts(p);const free=($('#carfree')?.value||'').trim();
+    const c=free?{testo:free}:(M.sel!=null&&M.sel>=0?items[M.sel]:(items.length&&M.sel==null&&!carOf(p)?items[0]:(carOf(p)&&M.sel==null?carOf(p):null)));
+    if(!c||!(c.utente||c.testo)){$('#carerr').textContent='Scegli una credenziale o scrivila.';return}
+    try{const prev=carOf(p);await carSave(M.id,c,prev?'cambiata':'presa');play('ok');toast('Presa in carico con '+carLab(c));const back=M.back;closeModal();if(back){S.modal={type:'detail',id:back};renderModal()}}catch(x){$('#carerr').textContent=errText(x)}return}
+  if(t.closest('[data-cardel]')){try{await carSave(M.id,null,'tolta');toast('Presa in carico tolta');const back=M.back;closeModal();if(back){S.modal={type:'detail',id:back};renderModal()}}catch(x){$('#carerr').textContent=errText(x)}return}
+},true);
+document.addEventListener('input',e=>{if(e.target.id==='carfree'&&S.modal?.type==='carico'){S.modal.free=e.target.value;if(e.target.value&&S.modal.sel!==-1){S.modal.sel=-1;const v=e.target.value;renderModal();const i=$('#carfree');if(i){i.focus();i.setSelectionRange(v.length,v.length)}}}});
+function carDetailHTML(id,p){const c=carOf(p),can=carCan(p)&&!S.es.has(id);if(!c&&!can)return '';const dup=c&&!S.es.has(id)?carDup(id,c):[];const log=(p.carichiLog||[]).slice().reverse();
+  return `<div class="carbox"><div class="carhd">${ic('usercheck')}<b>Presa in carico</b></div>
+   ${c?`<div><b>${esc(c.utente||c.testo)}</b>${c.titolo?' · '+esc(c.titolo):''}</div><div class="note">da ${esc(tecName(c.by)||'—')}, ${esc(carWhen(c))}</div>`:'<div class="note">Non ancora presa in carico.</div>'}
+   ${can?`<div class="acts" style="margin-top:8px">${c?`<button type="button" class="btn sm" data-carico="${esc(id)}">Cambia</button>`:`<button type="button" class="btn sm yel" data-carico="${esc(id)}">${ic('hand')}Presa in carico</button>`}</div>`:''}
+   ${dup.length?`<div class="carwarn">${ic('alert')}<span><b>${esc(carLab(c))}</b> ha già in carico ${dup.length===1?'l\'ordine':'gli ordini'} ${dup.slice(0,3).map(([,q])=>esc(q.ordine||q.indirizzo||'')).join(', ')}, non ancora ${dup.length===1?'chiuso':'chiusi'}.</span></div>`:''}
+   ${log.length>1||(log.length&&log[0].azione!=='presa')?`<details class="carlog"><summary>Storico (${log.length})</summary>${log.map(x=>`<div>${esc(carWhen({at:x.at}))} · ${esc(tecName(x.by)||'—')}: ${x.azione==='tolta'?'tolta':(x.azione==='cambiata'?'cambiata in ':'presa con ')+'<b>'+esc(x.utente)+'</b>'+(x.titolo?' ('+esc(x.titolo)+')':'')}</div>`).join('')}</details>`:''}</div>`}
 const pfsVis=q=>S.admin||tecsOf(q).includes(S.me);
 const samePfs=(id,p)=>p&&p.pfs?[...S.pr].filter(([i,q])=>i!==id&&q.pfs&&pk(q.pfs)===pk(p.pfs)&&!S.es.has(i)&&pfsVis(q)).sort((a,b)=>prCmp(a[1],b[1])):[];
 let PFSN=new Map();const pfsCountAll=()=>{PFSN=new Map();for(const [id,p] of S.pr){if(!p.pfs||S.es.has(id)||!pfsVis(p))continue;const k=pk(p.pfs);PFSN.set(k,(PFSN.get(k)||0)+1)}};
@@ -433,6 +492,17 @@ const isAss=p=>normT(p?.tipo)==='Assurance';
 const ESA={positiva:['ok','Positiva'],negativa:['ko','Negativa']};
 const stLab=(id,st)=>{const e=S.es.get(id);return st==='fatta'&&ESA[e?.esitoAss]?ESA[e.esitoAss]:[st,ST[st]]};
 const dmy=s=>s?parse(s).toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'short'}):'';
+const essCan=(id,p)=>!!(S.es.get(id)||lastRim(p));
+function essText(id,p){const e=S.es.get(id),r=lastRim(p);const nota=String((e?e.nota:r?.nota)||'').trim();
+  const esito=e?(e.esitoAss==='negativa'?'Negativa':'Espletato OK'):`Rimodulata al ${dmy(r.aData)} ${r.ora||fascia(r.aFascia).a+'-'+fascia(r.aFascia).b}`;
+  const L=[p.committente||'—',`Ticket ${p.ordine||'—'}`,`IDR ${p.idRisorsa||'—'}`];
+  if(!isAss(p)){const mats=(e?.materiali||[]).map(x=>{const u=S.un.get(sk(x));return u?`${x} (${prodName(u.prodottoId)})`:x});
+    L.push(`Permuta ${pv(id,p,'permuta')||'—'}`,`Splitter ${pv(id,p,'splitter')||'—'}`,`Seriali: ${mats.length?mats.join(', '):'—'}`)}
+  L.push(`Note: ${nota||'—'}`,esito);return L.join('\n')}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-ess]');if(!b)return;const id=b.dataset.ess,p=S.pr.get(id)||S.es.get(id)?.snap;if(!p)return;const t=essText(id,p);
+  try{await navigator.clipboard.writeText(t);toast('Dati essenziali copiati');play('tap')}catch(x){prompt('Copia i dati',t)}});
+const exCls=(id,p)=>{const e=S.es.get(id);if(e)return e.esitoAss==='negativa'?'neg':'pos';return lastRim(p)||p.rimodulata?'rim':''};
+const EXT={pos:'Espletata positiva',neg:'Bocciata (esito negativo)',rim:'Rimodulata'};
 const lastRim=p=>Array.isArray(p?.rimod)&&p.rimod.length?p.rimod[p.rimod.length-1]:null;
 const isAnti=(id,p)=>!!p.anticipo&&!S.es.has(id);
 const tecName=id=>id?(S.tec.get(id)?.nome||'Tecnico rimosso'):'Non assegnata';
@@ -478,6 +548,8 @@ const VAL={
   chk:l=>l.map(s=>{const u=S.un.get(sk(s));if(!u)return[s,'ko','Non presente in magazzino'];const [k,lab]=uLab(u);return[s,k==='neu'?'ok':k,prodName(u.prodottoId)+(u.committente?' · '+u.committente:'')+' · '+lab]}),
   pre:l=>l.map(s=>{const u=S.un.get(sk(s));if(!u)return[s,'ko','Non presente in magazzino: avvisa l\'ufficio'];const d=prodName(u.prodottoId)+(u.committente?' · '+u.committente:'');if(u.stato==='installato')return[s,'ko','Già installato · ordine '+(u.ordine||'—')];if(u.stato==='scaricato')return[s,'ko','Scaricato dal magazzino'];if(u.stato==='tecnico'&&u.tecnicoId===S.me)return[s,'neu',d+' · già in carico a te'];if(u.stato==='tecnico')return[s,'ko',d+' · in carico a '+tecName(u.tecnicoId)];return[s,'ok',d]}),
   sca:l=>l.map(s=>{const u=S.un.get(sk(s));if(!u)return[s,'ko','Non trovato'];if(u.stato==='installato')return[s,'ko','Installato · ordine '+(u.ordine||'—')+': non scaricabile'];if(u.stato==='scaricato')return[s,'neu','Già scaricato'];const d=prodName(u.prodottoId)+(u.committente?' · '+u.committente:'');if(u.stato==='tecnico')return[s,'wait',d+' · in carico a '+tecName(u.tecnicoId)];return[s,'ok',d]}),
+  asm:l=>{const mod=S.mag.mod;return l.map(x=>{const u=S.un.get(sk(x));if(!u)return mod?[x,'wait','Nuovo: lo carico come '+prodName(mod)+' e lo assegno']:[x,'ko','Scegli prima il modello'];if(mod&&u.prodottoId!==mod)return[x,'ko','È un altro prodotto: '+prodName(u.prodottoId)];return VAL.ass([x])[0]})},
+  rfas:l=>{const tid=$('#atec')?.value;return l.map(c=>{const r=S.rf.get(rfk(c));if(!r)return[c,'wait','Nuovo: lo registro in '+($('#rcom')?.value||'')+' e lo assegno'];if(r.stato==='usato'&&r.tecnicoId===tid&&!r.praticaId)return[c,'neu','Già di questo tecnico'];if(r.stato==='usato')return[c,'ko','Già usato'+(r.tecnicoId?' · '+tecName(r.tecnicoId):'')+(r.ordine?' · ordine '+r.ordine:'')];return[c,'ok','Libero · '+r.committente]})},
   ass:l=>{const tid=$('#atec')?.value;return l.map(s=>{const u=S.un.get(sk(s));if(!u)return[s,'ko','Non trovato'];if(u.stato==='scaricato')return[s,'ko','Scaricato dal magazzino'];if(u.stato==='installato')return[s,'ko','Già installato · ordine '+(u.ordine||'—')];if(u.stato==='tecnico'&&u.tecnicoId===tid)return[s,'neu','Già assegnato a questo tecnico'];if(u.stato==='tecnico')return[s,'wait',prodName(u.prodottoId)+' · riassegna da '+tecName(u.tecnicoId)];return[s,'ok',prodName(u.prodottoId)]})},
   rie:l=>l.map(s=>{const u=S.un.get(sk(s));if(!u)return[s,'ko','Non presente in magazzino'];const d=prodName(u.prodottoId)+(u.committente?' · '+u.committente:'');
     if(u.stato==='tecnico')return[s,'ok',d+' · torna da '+tecName(u.tecnicoId)];
@@ -504,7 +576,7 @@ function tabs(){
   gemPaint();$('#who').textContent=S.state!=='ok'?'Non connesso':S.gate?'Accesso':(S.super?'Gestore':(S.tec.get(S.me)?.nome||'')+' · '+(RUOLI[S.role]||''));{const ls=document.querySelector('.logo small');if(ls&&S.azNome)ls.textContent=S.azNome}
 }
 function show(v){S.view=views().includes(v)?v:'agenda';if(location.hash.slice(1)!==S.view)location.hash=S.view;render();window.scrollTo(0,0)}
-addEventListener('hashchange',()=>{nfcStop();const v=location.hash.slice(1);if(v!==S.view){S.editId=null;S.dupOk=null;S.view=views().includes(v)?v:'agenda';render();window.scrollTo(0,0)}});
+addEventListener('hashchange',()=>{nfcStop();S.sel=null;const v=location.hash.slice(1);if(v!==S.view){S.editId=null;S.dupOk=null;S.view=views().includes(v)?v:'agenda';render();window.scrollTo(0,0)}});
 
 /* ---------- render ---------- */
 function render(){
@@ -518,7 +590,7 @@ function render(){
   else if(v==='report'){m.innerHTML=reportHTML(false);bindReport();renderReport()}
   else if(v==='impostazioni'){m.innerHTML=impHTML();bindImp()}
   else if(v==='resa'){m.innerHTML=reportHTML(true);bindReport();renderReport()}
-  else if(v==='tecnici'){m.innerHTML=utentiHTML();bindUt()}
+  else if(v==='tecnici'){m.innerHTML=utentiHTML();bindUt();invLoad()}
   else if(v==='aziende'){m.innerHTML=AZ?`<div id="azp">${azHTML()}</div>`:'<div id="azp"><p class="note">Carico le aziende…</p></div>';loadAz()}
   else if(v==='profilo'){m.innerHTML=profileHTML(false)+`<div class="msg" style="margin-top:16px">${gemCardHTML()}</div>`;bindProfile()}
   else if(v==='materiale'){m.innerHTML=materialeHTML();bindMateriale()}
@@ -586,7 +658,7 @@ const gemDay=g=>{g=String(g||'oggi').toLowerCase().trim();const d=new Date();
   if(m){const y=m[3]?(m[3].length===2?'20'+m[3]:m[3]):String(d.getFullYear());return `${y}-${String(m[2]).padStart(2,'0')}-${String(m[1]).padStart(2,'0')}`}return today()};
 const gemFascia=v=>{v=String(v||'').replace(/\s/g,'');if(!v)return '';const f=F.find(x=>x.k===v.replace(':','')||x.a===v||x.a.replace(/^0/,'')===v.replace(/^0/,'')||v.startsWith(x.a)||v.replace(':','').startsWith(x.k));return f?f.k:''};
 const gemMine=p=>S.admin||tecsOf(p).includes(S.me);
-const gemBrief=(id,p)=>({ordine:p.ordine||'',tipo:p.tipo||'',committente:p.committente||'',rete:p.rete||'',giorno:p.data||'',fascia:fascia(p.fascia).a+(fascia(p.fascia).b?'-'+fascia(p.fascia).b:''),indirizzo:p.indirizzo||'',pfs:p.pfs||'',id_risorsa:p.idRisorsa||'',stato:S.es.has(id)?'completata':'da fare',...(p.offline?{offline:true}:{}),...(samePfs(id,p).length?{altre_sullo_stesso_pfs:samePfs(id,p).length}:{}),...(p.notaPr?{nota:p.notaPr}:{}),tecnici:tecsOf(p).map(tecName).join(', '),...(p.anticipo?{anticipo:true}:{})});
+const gemBrief=(id,p)=>({ordine:p.ordine||'',tipo:p.tipo||'',committente:p.committente||'',rete:p.rete||'',giorno:p.data||'',fascia:fascia(p.fascia).a+(fascia(p.fascia).b?'-'+fascia(p.fascia).b:''),indirizzo:p.indirizzo||'',pfs:p.pfs||'',id_risorsa:p.idRisorsa||'',stato:S.es.has(id)?'completata':'da fare',...(p.offline?{offline:true}:{}),...(carOf(p)?{presa_in_carico:carLab(p.carico)}:{}),...(samePfs(id,p).length?{altre_sullo_stesso_pfs:samePfs(id,p).length}:{}),...(p.notaPr?{nota:p.notaPr}:{}),tecnici:tecsOf(p).map(tecName).join(', '),...(p.anticipo?{anticipo:true}:{})});
 function gemFindPr(q){q=String(q||'').trim().toLowerCase();if(!q)return{list:[]};const nq=q.replace(/[^a-z0-9]/g,'');
   const all=[...S.pr].filter(([id,p])=>gemMine(p));
   const exact=all.filter(([,p])=>[p.ordine,p.idRisorsa,p.pfs].some(v=>v&&String(v).toLowerCase().replace(/[^a-z0-9]/g,'')===nq));if(exact.length===1)return{pick:exact[0],list:exact};
@@ -636,6 +708,7 @@ const GEM_TOOLS=[
  {name:'compila_chiusura',description:'Scrive nella chiusura aperta: nota; per Delivery permuta, splitter e seriali installati; per Assurance esito (positiva, negativa, rimodulato) e, se rimodulato, nuovo giorno, fascia e ora. Non conferma.',parameters:{type:'OBJECT',properties:{nota:{type:'STRING'},permuta:{type:'STRING'},splitter:{type:'STRING'},seriali:{type:'ARRAY',items:{type:'STRING'}},esito:{type:'STRING',enum:['positiva','negativa','rimodulato']},nuovo_giorno:{type:'STRING'},nuova_fascia:{type:'STRING'},nuova_ora:{type:'STRING',description:'HH:MM'}}}},
  {name:'compila_nuova_pratica',description:'Solo ufficio e amministratore: apre Nuova pratica e scrive i campi detti. Non salva.',parameters:{type:'OBJECT',properties:{tipo:{type:'STRING',enum:['Delivery','Assurance']},committente:{type:'STRING',description:'nome del committente'},rete:{type:'STRING',enum:['Open Fiber','FiberCop']},ordine:{type:'STRING'},id_risorsa:{type:'STRING'},indirizzo:{type:'STRING'},telefono:{type:'STRING'},pfs:{type:'STRING'},permuta:{type:'STRING'},splitter:{type:'STRING'},giorno:{type:'STRING'},fascia:{type:'STRING',description:F.map(x=>x.a).join(', ')},tecnici:{type:'ARRAY',items:{type:'STRING'}},anticipo:{type:'BOOLEAN'},offline:{type:'BOOLEAN',description:'da effettuare offline'},nota:{type:'STRING',description:'nota per il tecnico (solo Assurance)'},password_apparato:{type:'STRING'},ont:{type:'STRING',enum:['non serve','solo consegna','consegna e installazione','solo installazione']},modello_ont:{type:'STRING'},modem:{type:'STRING',enum:['non serve','solo consegna','consegna e installazione','solo installazione']},modello_modem:{type:'STRING'}}}},
  {name:'salva_nuova_pratica',description:'Salva la nuova pratica compilata. Solo quando l’utente lo chiede esplicitamente.',parameters:{type:'OBJECT',properties:{}}},
+ {name:'presa_in_carico',description:'Segna con quale credenziale (utenza del portale del committente) è stata presa in carico una pratica. Se l’utente nomina una persona o un’utenza, cerca tra le credenziali salvate.',parameters:{type:'OBJECT',properties:{testo:{type:'STRING',description:'ordine, via o PFS della pratica'},credenziale:{type:'STRING',description:'utente o nome della credenziale, es. m.rossi, utenza di Mario, WFM'},togli:{type:'BOOLEAN'}},required:['testo']}},
  {name:'magazzino',description:'Quanti pezzi ci sono: per l’ufficio giacenze per prodotto e committente; per il tecnico il materiale che ha con sé.',parameters:{type:'OBJECT',properties:{prodotto:{type:'STRING'},committente:{type:'STRING'}}}},
  {name:'rfid',description:'Quanti RFID liberi e usati ci sono per committente.',parameters:{type:'OBJECT',properties:{committente:{type:'STRING'}}}},
  {name:'tema',description:'Cambia il tema dell’app.',parameters:{type:'OBJECT',properties:{tema:{type:'STRING',enum:['chiaro','scuro']}},required:['tema']}}
@@ -669,6 +742,13 @@ async function gemTool(name,a){a=a||{};
       if(!p.indirizzo)return{ok:false,motivo:'pratica senza indirizzo'};gemAction('Naviga a '+p.indirizzo,navAddr(p.indirizzo),'nav');return{ok:true,indirizzo:p.indirizzo}}
     if(name==='contatta_cliente'){const n=telIntl(p.telefono);if(!n)return{ok:false,motivo:'pratica senza telefono'};const msg=msgCliente(p,a.messaggio||'conferma');
       if(a.modo==='chiama')gemAction('Chiama il cliente','tel:+'+n,'phone');else if(a.modo==='sms')gemAction('Apri SMS al cliente',smsLink(n,msg),'sms');else gemAction('Apri WhatsApp al cliente',waLink(n,msg),'wa');return{ok:true,messaggio:a.modo==='chiama'?'':msg}}}
+  if(name==='presa_in_carico'){const r=gemFindPr(a.testo);if(!r.pick)return r.list.length?{ok:false,motivo:'più pratiche',candidati:r.list.map(([id,p])=>gemBrief(id,p))}:{ok:false,motivo:'nessuna pratica trovata'};
+    const [id,p]=r.pick;if(!carCan(p))return{ok:false,motivo:'pratica non tua'};if(a.togli){await carSave(id,null,'tolta');return{ok:true,tolta:true}}
+    const q=String(a.credenziale||'').toLowerCase().replace(/^utenza( di)?\s*/,'').trim();if(!q)return{ok:false,motivo:'dimmi con quale credenziale'};
+    const {items}=carOpts(p);const hit=items.filter(o=>[o.utente,o.titolo,o.testo].some(v=>v&&v.toLowerCase().includes(q)));
+    if(hit.length>1)return{ok:false,motivo:'più credenziali corrispondono',scelte:hit.map(o=>carLab(o))};
+    const c=hit[0]||{testo:a.credenziale};await carSave(id,c,carOf(p)?'cambiata':'presa');const dup=carDup(id,c);
+    return{ok:true,ordine:p.ordine,credenziale:carLab(c),...(dup.length?{attenzione:'questa utenza ha già in carico: '+dup.map(([,q])=>q.ordine).join(', ')}:{})}}
   if(name==='compila_chiusura')return gemFillClose(a);
   if(name==='compila_nuova_pratica')return gemFillNew(a);
   if(name==='salva_nuova_pratica'){const f=$('#pf');if(!f||S.view!=='nuova')return{ok:false,motivo:'nessuna nuova pratica aperta'};const n=S.pr.size;f.requestSubmit?f.requestSubmit():f.dispatchEvent(new Event('submit',{cancelable:true}));await new Promise(r=>setTimeout(r,1400));
@@ -802,6 +882,7 @@ function agendaHTML(){
   <div class="filters">
     <input class="in q" id="fq" type="search" placeholder="Cerca ordine, ID risorsa, indirizzo, telefono, PFS" value="${esc(f.q)}">
     <select class="in" id="fst" aria-label="Stato"><option value="">Tutti gli stati</option>${Object.entries(ST).map(([k,l])=>`<option value="${k}" ${f.stato===k?'selected':''}>${l}</option>`).join('')}</select>
+    <select class="in" id="fca" aria-label="Presa in carico"><option value="">Presa in carico: tutte</option><option value="no" ${f.car==='no'?'selected':''}>Da prendere in carico</option><option value="si" ${f.car==='si'?'selected':''}>In carico</option></select>
     <select class="in" id="fti" aria-label="Tipo intervento"><option value="">Assurance e delivery</option>${TIPI.map(t=>`<option ${f.tipo===t?'selected':''}>${t}</option>`).join('')}</select>
     <select class="in" id="fcm" aria-label="Committente"><option value="">Tutti i committenti</option>${COMM.map(c=>`<option ${f.comm===c?'selected':''}>${esc(c)}</option>`).join('')}</select>
     ${S.admin?`<select class="in" id="ftc" aria-label="Tecnico"></select>`:'<span></span>'}
@@ -818,6 +899,7 @@ function bindAgenda(){
   $('#fday').onchange=e=>{if(e.target.value){S.f.day=e.target.value;S.f.range='giorno';render()}};
   $('#fq').oninput=e=>{S.f.q=e.target.value;renderList()};
   $('#fst').onchange=e=>{S.f.stato=e.target.value;renderList()};
+  $('#fca').onchange=e=>{S.f.car=e.target.value;renderList()};
   $('#fcm').onchange=e=>{S.f.comm=e.target.value;renderList()};
   $('#fti').onchange=e=>{S.f.tipo=e.target.value;renderList()};
   if($('#ftc'))$('#ftc').onchange=e=>{S.f.tec=e.target.value;renderList()};
@@ -832,33 +914,53 @@ function filtered(){
     if(f.range==='aperte'&&!(p.data<t&&st!=='fatta'))continue;
     if(lo&&(p.data<lo||p.data>hi))continue;
     if(f.stato&&st!==f.stato)continue;
+    if(f.car==='no'&&(carOf(p)||st==='fatta'))continue;if(f.car==='si'&&!carOf(p))continue;
     if(f.comm&&p.committente!==f.comm)continue;
     if(f.tipo&&p.tipo!==f.tipo)continue;
     if(S.admin&&f.tec){if(f.tec==='__none'?tecsOf(p).length:!tecsOf(p).includes(f.tec))continue}
-    if(q){const mat=(S.es.get(id)?.materiali||[]).join(' ');if(![p.tipo,p.rete,p.ordine,p.idRisorsa,p.indirizzo,p.telefono,p.pfs,pv(id,p,'permuta'),pv(id,p,'splitter'),p.committente,mat,apTxt(p,'ont'),apTxt(p,'modem')].join(' ').toLowerCase().includes(q))continue}
+    if(q){const mat=(S.es.get(id)?.materiali||[]).join(' ');if(![p.tipo,p.rete,p.ordine,p.idRisorsa,p.indirizzo,p.telefono,p.pfs,pv(id,p,'permuta'),pv(id,p,'splitter'),p.committente,mat,apTxt(p,'ont'),apTxt(p,'modem'),carLab(carOf(p))].join(' ').toLowerCase().includes(q))continue}
     out.push({id,p,st});
   }
   return out.sort((a,b)=>prCmp(a.p,b.p));
 }
 function rowHTML(id,p,st){const fa=fascia(p.fascia),team=tecsOf(p);
   const who=S.admin?`<span>${team.length>1?'Tecnici':'Tecnico'} <b>${esc(teamNames(p))}</b></span>`:(team.length>1?`<span>In coppia con <b>${esc(team.filter(x=>x!==S.me).map(tecName).join(' + '))}</b></span>`:'');
-  return `<article class="row st-${st}" tabindex="0" data-open="${esc(id)}">${isAnti(id,p)?`<div class="antib"><b>ANTICIPO</b><span>prevista ${esc(dayName(p.data))} · puoi farla prima</span></div>`:''}<div class="when"><b>${fa.a}</b><span>${fa.b}</span></div>
+  const ex=exCls(id,p),sl=S.sel&&S.sel.has(id);return `<article class="row st-${st}${ex?' ex-'+ex:''}${S.sel?' selmode':''}${sl?' picked':''}" tabindex="0" data-open="${esc(id)}">${S.sel?`<span class="selck" aria-hidden="true">${sl?ic('check'):''}</span>`:''}${isAnti(id,p)?`<div class="antib"><b>ANTICIPO</b><span>prevista ${esc(dayName(p.data))} · puoi farla prima</span></div>`:''}<div class="when"${ex?` title="${EXT[ex]}"`:''}>${p.ora&&!S.es.has(id)?`<b>${esc(p.ora)}</b><span>${fa.a}–${fa.b}</span>`:`<b>${fa.a}</b><span>${fa.b}</span>`}${ex?`<i class="exl">${ex==='pos'?'OK':ex==='neg'?'KO':'RIMOD.'}</i>`:''}</div>
       <div><div class="top2">${tipoTag(p)}${ctag(p.committente)}${reteTag(p)}${(([c,l])=>`<span class="pill ${c}">${l}</span>`)(stLab(id,st))}${p.offline?'<span class="pill offp">Offline</span>':''}${(()=>{if(!p.pfs)return '';const n=(PFSN.get(pk(p.pfs))||0)-(S.es.has(id)?0:1);return n>0?`<span class="pill pfsp" title="${S.admin?'Altre pratiche da fare sullo stesso PFS':'Altre tue pratiche sullo stesso PFS'}">${ic('pin')}Stesso PFS +${n}</span>`:''})()}${lastRim(p)&&st!=='fatta'?`<span class="pill wait">Rimodulata${p.rimod.length>1?' ×'+p.rimod.length:''} · era ${esc(dmy(lastRim(p).daData))} ${esc(fascia(lastRim(p).daFascia).a)}</span>`:''}${p.ora&&st!=='fatta'?`<span class="pill neu">Ore ${esc(p.ora)}</span>`:''}</div>
       <div class="addr">${p.indirizzo?`<a class="alink" href="${esc(navAddr(p.indirizzo))}" target="_blank" rel="noopener" title="Naviga all'indirizzo">${esc(p.indirizzo)}${ic('pin')}</a>`:'Indirizzo non indicato'}</div>
-      <div class="meta"><span>Ordine <b>${esc(p.ordine||'—')}</b></span><span>ID risorsa <b>${esc(p.idRisorsa||'—')}</b></span><span>PFS <b>${pfsHTML(p)}</b></span>${pv(id,p,'permuta')?`<span>Permuta <b>${esc(pv(id,p,'permuta'))}</b></span>`:''}${pv(id,p,'splitter')?`<span>Splitter <b>${esc(pv(id,p,'splitter'))}</b></span>`:''}${['ont','modem'].map(k=>{const a=apOf(p,k);if(!a)return '';const n=apNome(a);return `<span>${n&&n.toLowerCase().startsWith(APK[k].toLowerCase())?'':APK[k]+' '}<b>${esc(apTxt(p,k))}</b></span>`}).join('')}${p.telefono?`<span>Tel <b>${esc(p.telefono)}</b></span>`:''}${who}</div>${p.telefono&&st!=='fatta'&&telIntl(p.telefono)?`<div class="rowqa"><a href="tel:+${telIntl(p.telefono)}">${ic('phone')}Chiama</a><a class="wa" href="${esc(waLink(telIntl(p.telefono),msgCliente(p,!S.admin&&p.data===today()?'arrivo':'conferma')))}" target="_blank" rel="noopener">${ic('wa')}WhatsApp</a></div>`:''}</div><div class="chev">›</div></article>`}
+      <div class="meta"><span>Ordine <b>${esc(p.ordine||'—')}</b></span><span>ID risorsa <b>${esc(p.idRisorsa||'—')}</b></span><span>PFS <b>${pfsHTML(p)}</b></span>${pv(id,p,'permuta')?`<span>Permuta <b>${esc(pv(id,p,'permuta'))}</b></span>`:''}${pv(id,p,'splitter')?`<span>Splitter <b>${esc(pv(id,p,'splitter'))}</b></span>`:''}${['ont','modem'].map(k=>{const a=apOf(p,k);if(!a)return '';const n=apNome(a);return `<span>${n&&n.toLowerCase().startsWith(APK[k].toLowerCase())?'':APK[k]+' '}<b>${esc(apTxt(p,k))}</b></span>`}).join('')}${p.telefono?`<span>Tel <b>${esc(p.telefono)}</b></span>`:''}${who}</div>${carRowHTML(id,p,st)}${p.telefono&&st!=='fatta'&&telIntl(p.telefono)?`<div class="rowqa"><a href="tel:+${telIntl(p.telefono)}">${ic('phone')}Chiama</a><a class="wa" href="${esc(waLink(telIntl(p.telefono),msgCliente(p,!S.admin&&p.data===today()?'arrivo':'conferma')))}" target="_blank" rel="noopener">${ic('wa')}WhatsApp</a></div>`:''}</div><div class="chev">›</div></article>`}
 function antiBox(){
   if(S.admin)return '';
   const t=today(),l=[...S.pr].filter(([id,p])=>isAnti(id,p)&&tecsOf(p).includes(S.me)&&p.data>t).sort((a,b)=>prCmp(a[1],b[1]));
   if(!l.length)return '';
   return `<div class="antibox" role="status"><h2><span>ANTICIPO</span>${l.length===1?'1 pratica futura da anticipare':l.length+' pratiche future da anticipare'}</h2>${l.map(([id,p])=>rowHTML(id,p,statoOf(id,p))).join('')}</div>`;
 }
+function selBarHTML(){if(!S.sel)return '';const n=S.sel.size;
+  return `<div class="selbar"><b>${n} ${n===1?'selezionata':'selezionate'}</b><span class="note">Tocca le pratiche per aggiungerle o toglierle</span><div class="acts" style="margin:0"><button type="button" class="btn sm" data-selall>Seleziona tutte</button><button type="button" class="btn sm yel" data-selass ${n?'':'disabled'}>${ic('users')}Assegna a un tecnico</button><button type="button" class="btn sm dng" data-seldel ${n?'':'disabled'}>Elimina</button><button type="button" class="btn sm" data-selend>Annulla</button></div></div>`}
+(()=>{let tm=null,sx=0,sy=0,fired=false;
+  const start=(row,x,y)=>{if(!S.admin||S.view!=='agenda'||!row.closest('#list'))return;sx=x;sy=y;fired=false;clearTimeout(tm);tm=setTimeout(()=>{fired=true;const id=row.dataset.open;if(!S.sel)S.sel=new Set();S.sel.add(id);try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}play('tap');renderList()},550)};
+  document.addEventListener('pointerdown',e=>{const r=e.target.closest('article.row[data-open]');if(!r||e.target.closest('a,button'))return;start(r,e.clientX,e.clientY)});
+  document.addEventListener('pointermove',e=>{if(tm&&(Math.abs(e.clientX-sx)>10||Math.abs(e.clientY-sy)>10)){clearTimeout(tm);tm=null}});
+  ['pointerup','pointercancel','scroll'].forEach(ev=>document.addEventListener(ev,()=>{clearTimeout(tm);tm=null},true));
+  document.addEventListener('contextmenu',e=>{const r=e.target.closest('#list article.row[data-open]');if(r&&S.admin){e.preventDefault();if(!S.sel)S.sel=new Set();S.sel.add(r.dataset.open);renderList()}});
+  document.addEventListener('click',e=>{
+    if(fired){fired=false;e.preventDefault();e.stopPropagation();return}
+    if(!S.sel||S.view!=='agenda')return;
+    if(e.target.closest('[data-selend]')){S.sel=null;renderList();return}
+    if(e.target.closest('[data-selall]')){filtered().filter(i=>i.st!=='fatta').forEach(i=>S.sel.add(i.id));renderList();return}
+    if(e.target.closest('[data-seldel]')){if(!S.sel.size)return;const ids=[...S.sel].filter(i=>S.pr.has(i)),nd=ids.filter(i=>S.es.has(i)).length;
+      S.modal={type:'confirm',danger:true,title:`Eliminare ${ids.length} ${ids.length===1?'pratica':'pratiche'}?`,text:(ids.length-nd?`${ids.length-nd} verranno eliminate e i materiali assegnati tornano disponibili.`:'')+(nd?` ${nd} già completate vengono tolte dall'agenda ma restano nell'Archivio.`:'')+' Non si può annullare.',ok:'Elimina tutte',done:`${ids.length} ${ids.length===1?'pratica eliminata':'pratiche eliminate'}`,
+        fn:async()=>{const errs=await pool(ids,async id=>{const e=S.es.get(id);if(e&&!e.snap)await S.db.doc('esiti/'+id).update({snap:snapOf(id)});if(!e)await revertUnits(id);await S.db.doc('pratiche/'+id).delete()},6);S.sel=null;renderList();if(errs.length)throw new Error(errs.length+' non eliminate, riprova.')}};renderModal();return}
+    if(e.target.closest('[data-selass]')){if(S.sel.size){S.modal={type:'selass'};renderModal()}return}
+    const r=e.target.closest('#list article.row[data-open]');if(r&&!e.target.closest('a')){e.preventDefault();e.stopPropagation();const id=r.dataset.open;S.sel.has(id)?S.sel.delete(id):S.sel.add(id);renderList()}},true);
+})();
 function renderList(){
   const L=$('#list');if(!L)return;pfsCountAll();const items=filtered();const n=k=>items.filter(i=>i.st===k).length;
   $('#stats').innerHTML=`<div class="kpi"><b>${items.length}</b><span>Pratiche nel periodo</span></div>${S.admin?`<div class="kpi k-ko"><b>${n('libera')}</b><span>Da assegnare</span></div>`:''}<div class="kpi k-wait"><b>${n('assegnata')}</b><span>Da eseguire</span></div><div class="kpi k-ok"><b>${n('fatta')}</b><span>Completate</span></div>${!S.admin?`<div class="kpi"><b>${[...S.un.values()].filter(u=>u.stato==='tecnico'&&u.tecnicoId===S.me).length}</b><span>Materiale in carico</span></div>`:''}`;
   const warn=(S.slow?'<p class="note" style="color:var(--ko)">Connessione lenta: i dati potrebbero non essere aggiornati.</p>':'')+(S.err?'<p class="note" style="color:var(--ko)">Alcuni dati non sono leggibili con il tuo accesso.</p>':'');
   if(!items.length){const none=!S.pr.size&&S.loaded.pr;
     L.innerHTML=warn+antiBox()+`<div class="empty">${none?(S.admin?'Nessuna pratica ancora. Crea la prima.':'Nessuna pratica assegnata a te per ora.'):'Nessuna pratica per questo periodo o filtro.'}${S.admin?`<div style="margin-top:12px"><a class="btn yel" href="#nuova">${ic('plus')}Nuova pratica</a></div>`:''}</div>`;return}
-  let html=warn+antiBox(),cur=null,offDone=false;const t=today();
+  let html=selBarHTML()+warn+antiBox(),cur=null,offDone=false;const t=today();
   for(const {id,p,st} of items){
     if(p.data!==cur){cur=p.data;offDone=false;const c=items.filter(i=>i.p.data===cur).length;html+=`<div class="day ${cur<t?'past':''}"><h2>${esc(dayName(cur))}</h2><span>${c} ${c===1?'pratica':'pratiche'}</span></div>`}
     if(p.offline&&!offDone){offDone=true;const c=items.filter(i=>i.p.data===cur&&i.p.offline).length;html+=`<div class="offh">${ic('wifioff')}<b>Da effettuare offline</b><span>${c} ${c===1?'pratica':'pratiche'} · messe da parte, dopo quelle online</span></div>`}
@@ -1039,7 +1141,7 @@ function prodDetHTML(){const st=S.mag.pst;
 const uDate=u=>u.scaricatoAt||u.installedAt||u.assignedAt||u.createdAt||'';
 function unitRows(list,showProd){
   return `<div class="tw"><table class="t stack"><thead><tr><th>Seriale</th>${showProd?'<th>Prodotto</th>':''}<th>Committente</th><th>Stato</th><th>Tecnico</th><th>Pratica</th><th>ID risorsa</th><th>Data</th>${S.admin?'<th></th>':''}</tr></thead><tbody>${list.map(u=>{const [k,l]=uLab(u);const key=sk(u.seriale||'');
-    return `<tr><td><code>${esc(u.seriale)}</code></td>${showProd?`<td>${esc(prodName(u.prodottoId))}</td>`:''}<td>${ctag(u.committente)}</td><td><span class="pill ${k}" title="${esc(l)}">${SL[u.stato]||'In magazzino'}</span>${u.stato==='scaricato'&&u.motivoScarico?`<div class="note">${esc(u.motivoScarico)}${u.notaScarico?' · '+esc(u.notaScarico):''}</div>`:''}</td><td>${u.tecnicoId?esc(tecName(u.tecnicoId)):''}</td>
+    return `<tr><td><code>${esc(u.seriale)}</code>${u.nota?`<div class="note">${esc(u.nota)}</div>`:''}</td>${showProd?`<td>${esc(prodName(u.prodottoId))}</td>`:''}<td>${ctag(u.committente)}</td><td><span class="pill ${k}" title="${esc(l)}">${SL[u.stato]||'In magazzino'}</span>${u.stato==='scaricato'&&u.motivoScarico?`<div class="note">${esc(u.motivoScarico)}${u.notaScarico?' · '+esc(u.notaScarico):''}</div>`:''}</td><td>${u.tecnicoId?esc(tecName(u.tecnicoId)):''}</td>
     <td>${u.praticaId?`<button class="lnk" data-open="${esc(u.praticaId)}">${esc(u.ordine||'Apri')}</button>`:''}</td><td>${esc(u.idRisorsa||'')}</td><td>${esc(dt(uDate(u)))}</td>
     ${S.admin?`<td>${u.stato==='scaricato'?`<button class="btn sm" data-urest="${esc(key)}">Ripristina</button>`:''}${u.stato==='magazzino'||u.stato==='scaricato'?` <button class="btn sm dng" data-udel="${esc(key)}">Elimina</button>`:''}</td>`:''}</tr>`}).join('')}</tbody></table></div>`}
 function prodTable(){
@@ -1086,10 +1188,18 @@ function bindCarica(){
     btn.disabled=false;btn.textContent='Carica in magazzino';
   };
 }
-function assegnaHTML(){if(S.mag.mode==='rie')S.mag.mode='ser';const m=S.mag.mode;
-  return `<form class="card pf" id="aform" novalidate><h3>Movimenta materiale</h3>
-   <div class="seg">${[['ser','Assegna per seriale'],['qty','Assegna per quantità']].map(([k,l])=>`<label><input type="radio" name="amode" value="${k}" ${m===k?'checked':''}><span>${l}</span></label>`).join('')}</div>
-   ${m!=='rie'?`<label class="f">Tecnico <span class="req">*</span><select class="in" id="atec">${tecOpts('','Scegli tecnico')}</select></label>`:''}
+const modAvail=(id,c)=>unitsOf(id).filter(u=>u.stato==='magazzino'&&(!c||u.committente===c)).length;
+function assegnaHTML(){if(S.mag.mode==='rie'||!S.mag.mode)S.mag.mode='modem';const m=S.mag.mode,mods=[...modelli('ont'),...modelli('modem')],qc=S.mag.comm||S.mag.lastComm||COMM[0];
+  return `<form class="card pf" id="aform" novalidate><h3>Assegna ai tecnici</h3>
+   <div class="seg">${[['modem','Modem e ONT'],['rfid','RFID'],['ser','Per seriale'],['qty','Per quantità']].map(([k,l])=>`<label><input type="radio" name="amode" value="${k}" ${m===k?'checked':''}><span>${l}</span></label>`).join('')}</div>
+   <label class="f">Tecnico <span class="req">*</span><select class="in" id="atec">${tecOpts(S.mag.tec||'','Scegli tecnico')}</select></label>
+   ${m==='modem'?`<label class="f">Committente<select class="in" id="qcom">${COMM.map(c=>`<option ${qc===c?'selected':''}>${c}</option>`).join('')}</select></label>
+     <div class="lbl">Modello</div>${mods.length?`<div class="mchips">${mods.map(([id,p])=>`<button type="button" class="mchip2 ${S.mag.mod===id?'on':''}" data-amod="${esc(id)}">${ic(p.cat==='ont'?'ont':'wifi')}<span>${esc(p.nome)}</span><b>${modAvail(id,qc)}</b></button>`).join('')}</div><p class="note" style="margin-top:-4px">Il numero è quanti ce ne sono in magazzino per questo committente.</p>`:`<p class="note">Nessun modello registrato: aggiungili in Nuova pratica → “Modelli ONT e modem”.</p>`}
+     ${serBox('asm','Seriali da consegnare','Scansiona il codice a barre o scrivi il seriale, uno per riga')}${canNfc()?`<div class="acts" style="margin:-6px 0 10px"><button type="button" class="btn sm" data-nfcadd="asm">${ic('nfc')}Leggi con NFC</button></div>`:''}
+     <label class="f" style="max-width:260px">Oppure quanti pezzi di questo modello<input class="in" id="qn2" type="number" min="0" inputmode="numeric" placeholder="0"></label>`:''}
+   ${m==='rfid'?`<label class="f">Committente (per i codici nuovi)<select class="in" id="rcom">${COMM.map(c=>`<option ${qc===c?'selected':''}>${c}</option>`).join('')}</select></label>
+     ${serBox('rfas','Codici RFID','Scrivi o scansiona i codici RFID, uno per riga')}${canNfc()?`<div class="acts" style="margin:-6px 0 10px"><button type="button" class="btn sm" data-nfcadd="rfas">${ic('nfc')}Leggi con NFC</button></div>`:''}
+     <p class="note">Gli RFID assegnati risultano già presi dal tecnico: li vede in RFID come “presi da te” e li collega alla pratica quando li usa.</p>`:''}
    ${m==='ser'?serBox('ass','Seriali da consegnare'):''}
    ${m==='qty'?`<div class="grid2"><label class="f">Committente <span class="req">*</span><select class="in" id="qcom">${COMM.map(c=>`<option ${(S.mag.comm||S.mag.lastComm||COMM[0])===c?'selected':''}>${esc(c)}</option>`).join('')}</select></label><label class="f">Prodotto<select class="in" id="qprod">${[...S.pd].sort((a,b)=>(a[1].nome||'').localeCompare(b[1].nome||'')).map(([id,p])=>`<option value="${esc(id)}">${esc(p.nome)}</option>`).join('')}</select></label></div><label class="f" style="max-width:220px">Quantità<input class="in" id="qn" type="number" min="1" value="1" inputmode="numeric"></label><p class="note" id="qav"></p>`:''}
    <div class="err" id="aerr"></div><div class="acts"><button class="btn yel" type="submit">${m==='rie'?'Registra rientro':'Assegna'}</button></div></form>
@@ -1101,11 +1211,13 @@ const qList=()=>{const c=$('#qcom')?.value||'';return unitsOf($('#qprod')?.value
 function qAvail(){const n=qList().length;$('#qav').textContent=`Disponibili in magazzino: ${n}`;return n}
 function bindAssegna(){
   const f=$('#aform');
-  f.addEventListener('change',e=>{if(e.target.name==='amode'){S.mag.mode=e.target.value;render()}if(e.target.id==='atec')sbUpdate('ass');if(e.target.id==='qprod'||e.target.id==='qcom')qAvail()});
+  f.addEventListener('click',e=>{const b=e.target.closest('[data-amod]');if(b){S.mag.mod=b.dataset.amod;S.mag.tec=$('#atec').value;const keep=$('#sb-asm')?.value||'';render();const t=$('#sb-asm');if(t&&keep){t.value=keep;sbUpdate('asm')}}});
+  f.addEventListener('change',e=>{if(e.target.name==='amode'){S.mag.mode=e.target.value;S.mag.tec=$('#atec').value;render()}if(e.target.id==='atec'){S.mag.tec=e.target.value;if($('#sb-ass'))sbUpdate('ass');if($('#sb-rfas'))sbUpdate('rfas')}if(e.target.id==='rcom'&&$('#sb-rfas'))sbUpdate('rfas');if(e.target.id==='qcom'&&S.mag.mode==='modem'){S.mag.comm=e.target.value;S.mag.tec=$('#atec').value;render();return}if(e.target.id==='qprod'||e.target.id==='qcom')qAvail()});
   if($('#qprod'))qAvail();
   f.onsubmit=async e=>{
     e.preventDefault();const m=S.mag.mode,er=$('#aerr'),btn=f.querySelector('button[type=submit]');er.textContent='';
     const tid=$('#atec')?.value||'';if(m!=='rie'&&!tid){er.textContent='Scegli il tecnico.';return}
+    if(m==='modem'||m==='rfid')return assSubmit(m,tid,btn,er);
     let keys=[];
     if(m==='ser')keys=VAL.ass(serials('ass')).filter(r=>r[1]==='ok'||r[1]==='wait').map(r=>sk(r[0]));
     else if(m==='rie')keys=VAL.rie(serials('rie')).filter(r=>r[1]==='ok').map(r=>sk(r[0]));
@@ -1119,6 +1231,21 @@ function bindAssegna(){
     if(errs.length)er.textContent=`${errs.length} non salvati.`;else render();
   };
 }
+async function assSubmit(m,tid,btn,er){const now=new Date().toISOString();let jobs=[],nuovi=0;
+  if(m==='modem'){const mod=S.mag.mod,c=$('#qcom').value;if(!mod){er.textContent='Scegli il modello.';return}
+    const r=VAL.asm(serials('asm'));for(const [x,k] of r){if(k!=='ok'&&k!=='wait')continue;const u=S.un.get(sk(x));
+      if(!u){nuovi++;jobs.push(()=>S.db.doc('unita/'+sk(x)).set({seriale:x,prodottoId:mod,committente:c,stato:'tecnico',tecnicoId:tid,praticaId:'',ordine:'',idRisorsa:'',createdAt:now,assignedAt:now,installedAt:'',scaricatoAt:'',motivoScarico:'',notaScarico:''}))}
+      else jobs.push(()=>S.db.doc('unita/'+sk(x)).update({stato:'tecnico',tecnicoId:tid,assignedAt:now}))}
+    if(!jobs.length){const n=parseInt($('#qn2').value,10)||0;const av=unitsOf(mod).filter(u=>u.stato==='magazzino'&&u.committente===c).sort((a,b)=>(a.createdAt||'').localeCompare(b.createdAt||''));
+      if(!n){er.textContent='Scansiona i seriali oppure scrivi quanti pezzi.';return}if(n>av.length){er.textContent=`In magazzino ci sono solo ${av.length} ${prodName(mod)} di ${c}.`;return}
+      jobs=av.slice(0,n).map(u=>()=>S.db.doc('unita/'+sk(u.seriale)).update({stato:'tecnico',tecnicoId:tid,assignedAt:now}))}}
+  else{const c=$('#rcom').value;for(const [x,k] of VAL.rfas(serials('rfas'))){if(k!=='ok'&&k!=='wait')continue;const r=S.rf.get(rfk(x));
+      if(!r){nuovi++;jobs.push(()=>S.db.doc('rfid/'+rfk(x)).set({codice:x,committente:c,stato:'usato',tecnicoId:tid,praticaId:'',ordine:'',idRisorsa:'',usatoAt:now,createdAt:now,createdBy:S.me||'',assegnatoDa:S.me||''}))}
+      else jobs.push(()=>S.db.doc('rfid/'+rfk(x)).update({stato:'usato',tecnicoId:tid,praticaId:'',ordine:'',idRisorsa:'',usatoAt:now,assegnatoDa:S.me||''}))}
+    if(!jobs.length){er.textContent='Nessun RFID valido da assegnare.';return}}
+  btn.disabled=true;S.busy=true;const errs=await pool(jobs,j=>j(),6,d=>btn.textContent=`Salvo ${d} di ${jobs.length}…`);S.busy=false;btn.disabled=false;btn.textContent='Assegna';
+  play(errs.length?'err':'ok');toast(`${jobs.length-errs.length} ${m==='rfid'?'RFID':'pezzi'} assegnati a ${tecName(tid)}${nuovi?' · '+nuovi+' nuovi registrati':''}`);
+  if(errs.length)er.textContent=`${errs.length} non salvati, riprova.`;else{S.mag.tec=tid;render()}}
 function rientroHTML(){
   const lim=addDays(today(),-30),recent=[...S.un.values()].filter(u=>u.rientroAt&&u.rientroAt.slice(0,10)>=lim).sort((a,b)=>b.rientroAt.localeCompare(a.rientroAt));
   return `<form class="card pf" id="rform" novalidate><h3>Rientro dal tecnico</h3>
@@ -1215,6 +1342,7 @@ document.addEventListener('click',e=>{
   const r=t.closest('[data-open]');if(r){S.modal={type:'detail',id:r.dataset.open};renderModal();return}
   if(t.closest('[data-mypin]')){pinSetup(false);return}
   if(t.closest('[data-logoutall]')){S.modal={type:'confirm',title:'Uscire dagli altri dispositivi?',text:'Tutti gli altri telefoni e computer collegati con il tuo account dovranno accedere di nuovo. Questo resta collegato.',ok:'Esci dagli altri',done:'Altri dispositivi disconnessi',fn:()=>S.call('revokeSessions',{keepCurrent:true})};renderModal();return}
+  const uas=t.closest('[data-uass]');if(uas){S.mag.tab='assegna';S.mag.mode='modem';S.mag.tec=uas.dataset.uass;show('magazzino');window.scrollTo(0,0);return}
   const urv=t.closest('[data-urev]');if(urv){const id=urv.dataset.urev;S.modal={type:'confirm',danger:true,title:'Disconnettere '+tecName(id)+'?',text:'Esce subito da tutti i telefoni e computer: per rientrare dovrà inserire email e password. Usalo se ha perso il telefono.',ok:'Disconnetti',done:'Dispositivi disconnessi',fn:()=>S.call('revokeSessions',{userId:id})};renderModal();return}
   if(t.closest('[data-bkxlsx]')){backupXlsx().catch(x=>toast('Backup non riuscito: '+(x.message||x)));return}
   if(t.closest('[data-bkjson]')){dl(new Blob([JSON.stringify(backupData(),null,1)],{type:'application/json'}),`FiberTeam-backup-completo-${today()}.json`);toast('Backup completo scaricato');return}
@@ -1267,7 +1395,8 @@ function renderModal(){
         <div class="lbl">Foto ID risorsa</div><div class="gal">${thumbs(e.fotoIdRisorsa)||'<span class="note">—</span>'}</div>
         <div class="lbl">Foto</div><div class="gal">${thumbs(e.foto)||'<span class="note">—</span>'}</div>
         <div class="lbl">Caratterizzazione</div><div class="gal">${thumbs(e.caratterizzazione)||'<span class="note">—</span>'}</div></div>`:''}
-      ${samePfsHTML(M.id,p)}
+      ${carDetailHTML(M.id,p)}${samePfsHTML(M.id,p)}
+      ${essCan(M.id,p)?`<div class="essbox"><div class="lbl">Dati essenziali</div><pre class="esspre">${esc(essText(M.id,p))}</pre><button type="button" class="btn yel" data-ess="${esc(M.id)}">${ic('copy')}Copia dati essenziali</button></div>`:''}
       <div class="acts">${canDo?`<button class="btn yel" data-act="complete">${isAss(p)?'Chiudi intervento':'Completa pratica'}</button>`:''}${S.admin&&!arch?'<button class="btn" data-act="edit">Modifica</button>':''}${S.admin&&e&&!arch?'<button class="btn" data-act="reopen">Riapri</button>':''}${S.admin&&!arch?'<button class="btn dng" data-act="del">Elimina</button>':''}${S.admin&&arch?'<button class="btn dng" data-act="delarch">Elimina dall\'archivio</button>':''}</div>`);
   }else if(M.type==='complete'&&isAss(S.pr.get(M.id))){
     const p=S.pr.get(M.id)||{};S.up={fotoIdRisorsa:[],foto:[],caratterizzazione:[]};
@@ -1290,6 +1419,12 @@ function renderModal(){
         ${prInfoHTML(p)}${apNoteHTML(p)}${serBox('ins','Materiale installato · codici a barre dei seriali','Scansiona il codice a barre del seriale installato (uno per riga)')}
         ${S.assets?`${blk('fotoIdRisorsa','Foto ID risorsa (facoltativa)',false,'image/*',false)}${blk('foto','Foto (facoltative)',false,'image/*',true)}${blk('caratterizzazione','Caratterizzazione · foto o PDF (facoltativa)',false,'image/*,application/pdf',true)}`:'<p class="note">Il caricamento di foto non è disponibile per il tuo account: puoi completare la pratica senza foto, oppure chiedi al gestore di condividerti l\'app come Collaboratore o Editor.</p>'}
         <div class="err" id="cerr"></div><div class="acts"><button class="btn yel" type="submit">Conferma completamento</button><button class="btn" type="button" data-back>Indietro</button></div></form>`);
+  }else if(M.type==='selass'){const ids=[...(S.sel||[])];
+    box.innerHTML=shell(`<h3>Assegna ${ids.length} ${ids.length===1?'pratica':'pratiche'}</h3><form id="selaf"><label class="f">Tecnico<select class="in" name="tec">${tecOpts('','Scegli il tecnico')}</select></label>
+      <label class="ckline"><input type="checkbox" name="add" value="1"><span>Aggiungilo ai tecnici già assegnati (senza togliere gli altri)</span></label>
+      <div class="note" style="margin:6px 0">${ids.slice(0,6).map(i=>{const p=S.pr.get(i)||{};return esc((p.ordine||'—')+' · '+(p.indirizzo||''))}).join('<br>')}${ids.length>6?'<br>…e altre '+(ids.length-6):''}</div>
+      <div class="err" id="selerr"></div><div class="acts"><button class="btn yel" type="submit">Assegna</button><button class="btn" type="button" data-close>Annulla</button></div></form>`);
+  }else if(M.type==='carico'){if(!S.pr.get(M.id)){closeModal();return}box.innerHTML=shell(carModalHTML(M));
   }else if(M.type==='craz'){
     box.innerHTML=shell(`<h3>Nuova cartella</h3><form id="crazf"><label class="f">Nome dell'azienda<input class="in" name="nome" placeholder="Es. Open Fiber, FiberCop, TIM" autocomplete="off" required></label><div class="err" id="crazerr"></div><div class="acts"><button class="btn yel" type="submit">Crea</button><button class="btn" type="button" data-close>Annulla</button></div></form>`);
   }else if(M.type==='cred'){const c=M.id?S.cr.get(M.id)||{}:{};
@@ -1369,6 +1504,11 @@ $('#modal').addEventListener('submit',async e=>{
   if(e.target.id==='connf'){e.preventDefault();const u=String(new FormData(e.target).get('api')||'').trim();if(!/^https:\/\/script\.google(usercontent)?\.com\//.test(u)){$('#cnerr').textContent='L\'indirizzo deve iniziare con https://script.google.com/';return}
     try{const r=await fetch(u);const j=await r.json();if(j.app!=='FiberTeam')throw 0}catch(x){$('#cnerr').textContent='Non risponde come server FiberTeam: controlla il deployment (accesso: Chiunque).';return}
     LS.set('fiberteam-api',u);location.reload();return}
+  if(e.target.id==='selaf'){e.preventDefault();const fd=new FormData(e.target),tid=String(fd.get('tec')||''),add=fd.get('add')==='1',er=$('#selerr');if(!tid){er.textContent='Scegli il tecnico.';return}
+    const ids=[...(S.sel||[])].filter(i=>S.pr.has(i));const b=e.target.querySelector('button[type=submit]');b.disabled=true;const now=new Date().toISOString();
+    const errs=await pool(ids,i=>{const p=S.pr.get(i);const t=add?[...new Set([...tecsOf(p),tid])]:[tid];return S.db.doc('pratiche/'+i).update({tecnici:t,tecnicoId:t[0],updatedAt:now})},6,d=>b.textContent=`Salvo ${d} di ${ids.length}…`);
+    if(errs.length){er.textContent=errs.length+' non salvate, riprova.';b.disabled=false;b.textContent='Assegna';return}
+    play('ok');closeModal();S.sel=null;toast(`${ids.length} ${ids.length===1?'pratica assegnata':'pratiche assegnate'} a ${tecName(tid)}`);renderList();return}
   if(e.target.id==='crazf'){e.preventDefault();const n=String(new FormData(e.target).get('nome')||'').trim().replace(/\s+/g,' ');const er=$('#crazerr');
     if(!n){er.textContent='Scrivi il nome.';return}if(crAziende().some(a=>a.toLowerCase()===n.toLowerCase())){er.textContent='Esiste già una cartella con questo nome.';return}
     try{await S.db.doc(CR_AZ).set({nomi:[...((S.cr.get('aziende')?.nomi)||[]),n]});closeModal();S.crv.az=n;render();toast('Cartella '+n+' creata')}catch(x){er.textContent=errText(x)}return}
@@ -1585,7 +1725,12 @@ function renderReport(){
   h+=repTable('mat','Materiale installato',['Prodotto','Committente','Pezzi'],Object.entries(M).sort((a,b)=>b[1]-a[1]).map(([k,v])=>[esc(prodName(k.split('|')[0])),k.split('|')[1]||'—',v]));
   h+=repTable('rim','Rimodulazioni',['Pratica','Da','A','Da chi','Nota'],D.rim.sort((a,b)=>(b.x.at||'').localeCompare(a.x.at||'')).slice(0,200).map(({id,p,x})=>[`<button class="lnk" data-open="${esc(id)}">${esc(p.ordine||'—')}</button> ${ctag(p.committente)}`,dmy(x.daData)+' '+fascia(x.daFascia).a,dmy(x.aData)+' '+fascia(x.aFascia).a+(x.ora?' ore '+x.ora:''),x.by?tecName(x.by):'Ufficio',x.nota||'']));
   if(late)h+=repTable('late','Aperte in ritardo',['Pratica','Data','Tecnici','Stato'],D.open.filter(x=>x.late).sort((a,b)=>a.p.data.localeCompare(b.p.data)).map(({id,p})=>[`<button class="lnk" data-open="${esc(id)}">${esc(p.ordine||'—')}</button> ${tipoTag(p)}`,dmy(p.data)+' '+fascia(p.fascia).a,teamNames(p),ST[statoOf(id,p)]]));
-  B.innerHTML=h;
+   {const [lo,hi]=repRange(),r=S.rep,inR=x=>x&&x.slice(0,10)>=lo&&x.slice(0,10)<=hi,okP=p=>(!r.comm||p.committente===r.comm)&&(!r.tipo||normT(p.tipo)===r.tipo)&&(!r.tec||tecsOf(p).includes(r.tec));
+    const U={},seen=new Set();const add=(id,p)=>{const c=carOf(p);if(!c||!inR(c.at)||!okP(p))return;const k=carLab(c);const o=U[k]||(U[k]={prese:0,chiuse:0,aperte:0,tec:new Set()});o.prese++;S.es.has(id)?o.chiuse++:o.aperte++;if(c.by)o.tec.add(tecName(c.by))};
+    for(const [id,p] of S.pr){seen.add(id);add(id,p)}for(const [id,e] of S.es)if(!seen.has(id)&&e.snap)add(id,e.snap);
+    const rows=Object.entries(U).sort((a,b)=>b[1].prese-a[1].prese).map(([k,o])=>[esc(k),o.prese,o.chiuse,o.aperte,esc([...o.tec].join(', '))]);
+    if(rows.length&&!mine)h+=repTable('car','Prese in carico per utenza',['Utenza','Prese in carico','Chiuse','Ancora aperte','Da chi'],rows,null)}
+   B.innerHTML=h;
 }
 
 /* ---------- importazione pratiche ---------- */
@@ -1593,7 +1738,7 @@ const HK={ordine:['ordine','numeroordine','nordine','order','ordinelavoro','odl'
   indirizzo:['indirizzo','via','address','ubicazione','indirizzocliente'],comune:['comune','citta','localita','paese','city'],civico:['civico','numerocivico','ncivico'],
   telefono:['telefono','tel','cellulare','cell','recapito','telefonocliente','numerotelefono','contatto'],pfs:['pfs','codicepfs'],permuta:['permuta','numeropermuta','npermuta'],splitter:['splitter','spl'],
   data:['data','dataappuntamento','giorno','date','dataintervento','appuntamento'],fascia:['fascia','fasciaoraria','ora','orario','oraappuntamento','fasce'],
-  rete:['rete','operatore','operatorerete','retefibra','infrastruttura'],tipo:['tipo','tipointervento','intervento','tipologia','attivita'],committente:['committente','ditta','impresa','azienda','commessa'],tecnico:['tecnico','tecnici','squadra','operatore','assegnato']};
+  rete:['rete','operatore','operatorerete','retefibra','infrastruttura'],tipo:['tipo','tipointervento','intervento','tipologia','attivita'],committente:['committente','ditta','impresa','azienda','commessa'],tecnico:['tecnico','tecnici','squadra','operatore','assegnato'],nota:['nota','note','annotazioni','notaperiltecnico']};
 const hk=h=>{const k=String(h||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]/g,'');for(const [f,al] of Object.entries(HK))if(al.includes(k))return f;return null};
 function parseDate(v){const r=parseDate0(v);if(!r)return r;const [y,m,d]=r.split('-').map(Number);const t=new Date(y,m-1,d);return t.getFullYear()===y&&t.getMonth()===m-1&&t.getDate()===d&&y>2000&&y<2100?r:null}
 function parseDate0(v){v=String(v||'').trim();if(!v)return '';let m;
@@ -1614,13 +1759,23 @@ function splitText(t){t=t.replace(/\r/g,'').replace(/^﻿/,'');const lines=t.spl
   const d=lines[0].includes('\t')?'\t':(lines[0].split(';').length>=lines[0].split(',').length?';':',');
   return lines.map(l=>{const out=[];let cur='',q=false;for(let i=0;i<l.length;i++){const ch=l[i];if(ch==='"'){if(q&&l[i+1]==='"'){cur+='"';i++}else q=!q}else if(ch===d&&!q){out.push(cur);cur=''}else cur+=ch}out.push(cur);return out.map(x=>x.trim())})}
 const ORDER0=['ordine','idRisorsa','indirizzo','telefono','pfs','permuta','splitter','data','fascia'];
+const tcase=v=>String(v||'').toLowerCase().replace(/(^|[\s'’(\/-])([a-zà-ù])/g,(m,a,b)=>a+b.toUpperCase());
+function ofExport(rows){if(!rows.length)return null;const h=rows[0].map(x=>String(x||'').trim().toLowerCase());const ix=n=>h.indexOf(n.toLowerCase());
+  if(ix('Inizio Appuntamento')<0||ix('TT Id')<0||ix('Codice')<0)return null;
+  const g=(r,n)=>{const i=ix(n);return i<0?'':String(r[i]??'').trim()};
+  const out=[['Ordine','ID risorsa','Indirizzo','Comune','PFS','Splitter','Data','Fascia','Tipo','Committente','Rete','Tecnico','Nota']];
+  for(const r of rows.slice(1)){if(!r.some(c=>String(c).trim()))continue;const ini=g(r,'Inizio Appuntamento'),m=/^(\S+)\s+(\d{1,2}[:.]\d{2})/.exec(ini);
+    const wo=g(r,'Id Work Order').toUpperCase(),cm=COMM.find(c=>wo.startsWith(c.toUpperCase()))||'';
+    const nota=[g(r,'Codice')&&'Codice '+g(r,'Codice'),g(r,'Codice Operatore')&&'Operatore '+g(r,'Codice Operatore'),g(r,'Descrizione Diagnosi Soc'),g(r,'Tipo Servizio')&&'Servizio '+g(r,'Tipo Servizio'),g(r,'Nome Pte')&&'PTE '+g(r,'Nome Pte'),g(r,'Tempo Obiettivo')&&'Scadenza '+g(r,'Tempo Obiettivo'),g(r,'Id Work Order')&&'WO '+g(r,'Id Work Order')].filter(Boolean).join(' · ');
+    out.push([g(r,'TT Id')||g(r,'Codice'),g(r,'Id Risorsa')||g(r,'Codice Esterno'),tcase(g(r,'Indirizzo')),tcase(g(r,'Comune')),g(r,'Pfs'),[g(r,'Gpon Attestazione'),g(r,'Nome Splitter Pfs')&&'porta '+g(r,'Nome Splitter Pfs')].filter(Boolean).join(' '),m?m[1]:ini,m?m[2]:'',/guast/i.test(g(r,'Categoria Guasto'))||!g(r,'Categoria Guasto')?'Assurance':g(r,'Categoria Guasto'),cm,'Open Fiber',g(r,'Tecnico (TechnicianName)')||'',nota])}
+  return out}
 function buildImport(rows){
-  if(!rows.length)return null;let cols=rows[0].map(hk);let body=rows.slice(1);
+  if(!rows.length)return null;const of=ofExport(rows);if(of)rows=of;let cols=rows[0].map(hk);let body=rows.slice(1);
   if(cols.filter(Boolean).length<2){cols=ORDER0.slice(0,rows[0].length);body=rows}
   const D=S.imp.def,seenO=new Set(),seenR=new Set();
   const list=body.filter(r=>r.some(c=>String(c).trim())).map((r,i)=>{
     const g={};cols.forEach((c,j)=>{if(c&&r[j]!=null&&String(r[j]).trim()!==''){g[c]=g[c]?g[c]+' '+String(r[j]).trim():String(r[j]).trim()}});
-    const o={tipo:'',committente:'',ordine:g.ordine||'',idRisorsa:g.idRisorsa||'',indirizzo:[g.indirizzo,g.civico,g.comune].filter(Boolean).join(', '),telefono:g.telefono||'',pfs:g.pfs||'',permuta:g.permuta||'',splitter:g.splitter||'',data:'',fascia:'',ora:'',tecnici:[]};
+    const o={notaPr:g.nota||'',tipo:'',committente:'',ordine:g.ordine||'',idRisorsa:g.idRisorsa||'',indirizzo:[g.indirizzo,g.civico,g.comune].filter(Boolean).join(', '),telefono:g.telefono||'',pfs:g.pfs||'',permuta:g.permuta||'',splitter:g.splitter||'',data:'',fascia:'',ora:'',tecnici:[]};
     const err=[],warn=[];
     const t=g.tipo?(/ass|guast|ripar/i.test(g.tipo)?'Assurance':/deliv|attiv|install|nuov/i.test(g.tipo)?'Delivery':null):null;o.tipo=t||D.tipo;if(g.tipo&&!t)warn.push('tipo “'+g.tipo+'” non riconosciuto');
     const rt=g.rete?(/open|^of$/i.test(g.rete)?'Open Fiber':/fiber ?cop|^fc$|tim/i.test(g.rete)?'FiberCop':null):null;o.rete=rt||D.rete||'';if(g.rete&&!rt)warn.push('rete “'+g.rete+'” non riconosciuta');else if(!o.rete)warn.push('rete non indicata');
@@ -1636,7 +1791,7 @@ function buildImport(rows){
     const l=S.pfs.get(pk(o.pfs));if(o.pfs&&l){o.pfs=l.n;o.pfsLat=l.lat;o.pfsLng=l.lng;o.pfsAnello=l.a||''}else if(o.pfs)warn.push('PFS senza posizione');
     return{i:i+1,o,err,warn,dup:dup||dupIn};
   });
-  return{cols:cols.filter(Boolean),list};
+  return{cols:cols.filter(Boolean),list,of:!!of};
 }
 function importHTML(){const D=S.imp.def;
   return `<div class="card pf" style="max-width:none"><h3>Importa pratiche da Excel</h3>
@@ -1668,7 +1823,7 @@ function renderImport(){
   const P=$('#impPrev');if(!P)return;const rows=S.imp.rows||splitText(S.imp.txt||'');const R=buildImport(rows);S.imp.res=R;
   if(!R||!R.list.length){P.innerHTML='';return}
   const ok=R.list.filter(x=>!x.err.length&&!(S.imp.skip&&x.dup));const nErr=R.list.filter(x=>x.err.length).length,nDup=R.list.filter(x=>!x.err.length&&x.dup).length;
-  P.innerHTML=`<div class="dupw" style="margin:4px 0 12px"><b>${R.list.length} righe lette</b> · colonne riconosciute: ${R.cols.length?esc([...new Set(R.cols)].join(', ')):'nessuna intestazione, uso l\'ordine Ordine, ID risorsa, Indirizzo, Telefono, PFS, Permuta, Splitter, Data, Fascia'}${nErr?` · <span style="color:var(--ko)">${nErr} con errori (non importate)</span>`:''}${nDup?` · ${nDup} già presenti${S.imp.skip?' (saltate)':''}`:''}</div>
+  P.innerHTML=`${R.of?`<div class="dupw" style="margin:4px 0 8px;border-color:var(--pri)"><b>Riconosciuto: export guasti Open Fiber.</b> Uso Codice come ticket, Id Risorsa, indirizzo e comune, Pfs e splitter, data e ora dell'appuntamento, il committente dal Work Order e il tecnico dal nome. TT, operatore, diagnosi, servizio, PTE e scadenza finiscono nella nota per il tecnico.</div>`:''}<div class="dupw" style="margin:4px 0 12px"><b>${R.list.length} righe lette</b> · colonne riconosciute: ${R.cols.length?esc([...new Set(R.cols)].join(', ')):'nessuna intestazione, uso l\'ordine Ordine, ID risorsa, Indirizzo, Telefono, PFS, Permuta, Splitter, Data, Fascia'}${nErr?` · <span style="color:var(--ko)">${nErr} con errori (non importate)</span>`:''}${nDup?` · ${nDup} già presenti${S.imp.skip?' (saltate)':''}`:''}</div>
   <div class="tw" style="box-shadow:none;max-height:420px;overflow:auto"><table class="t stack"><thead><tr><th>#</th><th>Esito</th><th>Tipo</th><th>Ordine</th><th>ID risorsa</th><th>Indirizzo</th><th>PFS</th><th>Data</th><th>Tecnici</th></tr></thead><tbody>${R.list.slice(0,500).map(x=>{const o=x.o,st=x.err.length?['ko','Errore: '+x.err.join(', ')]:x.dup&&S.imp.skip?['neu','Saltata: '+x.warn.join(', ')]:x.warn.length?['wait',x.warn.join(', ')]:['ok','Pronta'];
     return `<tr><td>${x.i}</td><td><span class="pill ${st[0]}">${esc(st[1])}</span></td><td><div class="top2" style="margin:0">${tipoTag(o)}${ctag(o.committente)}${reteTag(o)}</div></td><td><b>${esc(o.ordine)}</b></td><td>${esc(o.idRisorsa)}</td><td>${esc(o.indirizzo)}</td><td>${o.pfsLat!=null?`${ic('pin')}`:''}${esc(o.pfs)}</td><td>${esc(o.data?dmy(o.data):'')} ${esc(fascia(o.fascia).a)}${o.ora?' ore '+esc(o.ora):''}</td><td>${esc(o.tecnici.map(tecName).join(' + ')||'—')}</td></tr>`}).join('')}</tbody></table></div>
   <div class="err" id="impErr"></div><div class="acts"><button class="btn yel" id="impGo" ${ok.length?'':'disabled'}>Importa ${ok.length} ${ok.length===1?'pratica':'pratiche'}</button></div>`;
@@ -1751,7 +1906,7 @@ function rfRows(){const V=S.rfv,q=V.q.trim().toLowerCase();let l=[...S.rf.values
   l.sort((a,b)=>V.f==='liberi'?String(a.codice).localeCompare(String(b.codice)):String(b.usatoAt||b.createdAt||'').localeCompare(String(a.usatoAt||a.createdAt||'')));
   const chips=[['liberi','Liberi'],['usati','Usati'],['tutti','Tutti']].map(([k,t])=>`<button class="chip ${V.f===k?'on':''}" data-rff="${k}">${t} · ${n[k]}</button>`).join('');
   const rows=l.slice(0,400).map(r=>{const id=rfk(r.codice),used=r.stato==='usato';
-    return `<div class="rfr"><code>${esc(r.codice)}</code><span class="pill ${used?'ok':'neu'}">${used?'Usato':'Libero'}</span><span class="rfw">${used?`${r.tecnicoId?esc(tecName(r.tecnicoId)):'—'}${r.usatoAt?' · '+esc(dt(r.usatoAt)):''}${r.ordine?' · ordine <b>'+esc(r.ordine)+'</b>':' · non ancora su una pratica'}`:''}</span><span class="acts"><button class="btn sm" data-rfcopy="${esc(r.codice)}" title="Copia il codice per incollarlo nell'app SH">Copia</button>${!used?`<button class="btn sm yel" data-rfuse="${esc(id)}">${S.admin?'Segna usato':'Prelevo'}</button>`:''}${used&&!r.praticaId&&r.tecnicoId===S.me&&!S.admin?`<button class="btn sm" data-rffree="${esc(id)}">Non l'ho usato</button>`:''}${used&&S.admin?`<button class="btn sm" data-rffree="${esc(id)}">Rendi libero</button>`:''}${!used&&S.admin?`<button class="btn sm dng" data-rfdel="${esc(id)}" aria-label="Elimina">×</button>`:''}</span></div>`}).join('');
+    return `<div class="rfr"><code title="${esc(r.nota||'')}">${esc(r.codice)}</code><span class="pill ${used?'ok':'neu'}">${used?'Usato':'Libero'}</span><span class="rfw">${used?`${r.tecnicoId?esc(tecName(r.tecnicoId)):'—'}${r.usatoAt?' · '+esc(dt(r.usatoAt)):''}${r.ordine?' · ordine <b>'+esc(r.ordine)+'</b>':' · non ancora su una pratica'}`:''}</span><span class="acts"><button class="btn sm" data-rfcopy="${esc(r.codice)}" title="Copia il codice per incollarlo nell'app SH">Copia</button>${!used?`<button class="btn sm yel" data-rfuse="${esc(id)}">${S.admin?'Segna usato':'Prelevo'}</button>`:''}${used&&!r.praticaId&&r.tecnicoId===S.me&&!S.admin?`<button class="btn sm" data-rffree="${esc(id)}">Non l'ho usato</button>`:''}${used&&S.admin?`<button class="btn sm" data-rffree="${esc(id)}">Rendi libero</button>`:''}${!used&&S.admin?`<button class="btn sm dng" data-rfdel="${esc(id)}" aria-label="Elimina">×</button>`:''}</span></div>`}).join('');
   return [chips,(rows||`<div class="empty" style="padding:16px">${n.tutti?'Nessun RFID in questa vista.':'Nessun RFID per '+esc(V.comm)+(S.admin?': aggiungili qui sopra.':'.')}</div>`)+(l.length>400?`<p class="note">Mostrati 400 su ${l.length}: usa la ricerca.</p>`:'')]}
 function rfRefresh(){if(S.view!=='rfid')return;if(!S.rfv.comm){$('#main').innerHTML=rfidHTML();return}const [c,r]=rfRows();const a=$('#rff'),b=$('#rflist');if(a)a.innerHTML=c;if(b)b.innerHTML=r;if($('#sb-rfa'))sbUpdate('rfa')}
 function bindRfid(){const m=$('#main');rfRefresh();
@@ -1779,13 +1934,13 @@ function samePfsHTML(id,p){const l=samePfs(id,p);if(!l.length)return '';
    ${l.map(([i,q])=>{return `<div class="sprow"><div class="spi"><div><b>${esc(dayName(q.data))} · ${esc(fascia(q.fascia).a)}</b> ${tipoTag(q)}${q.committente?ctag(q.committente):''}${q.offline?'<span class="pill offp">Offline</span>':''}</div>
      <div>${esc(q.indirizzo||'Indirizzo non indicato')}</div><div class="note">Ordine ${esc(q.ordine||'—')}${S.admin?' · '+(tecsOf(q).length?esc(teamNames(q)):'Da assegnare'):''}</div></div>
      <div class="acts" style="margin:0"><button type="button" class="btn sm" data-open="${esc(i)}">Apri</button></div></div>`}).join('')}</div>`}
-function prInfoHTML(p){if(!p.pwdApp&&!p.notaPr)return '';
-  return `<div class="apnote">${p.notaPr?`<b>Nota dell'ufficio</b><div style="white-space:pre-wrap">${esc(p.notaPr)}</div>`:''}${p.pwdApp?`<div${p.notaPr?' style="margin-top:8px"':''}>Password apparato: <code class="pwdapp">${esc(p.pwdApp)}</code> <button type="button" class="btn sm" data-pwcopy="${esc(p.pwdApp)}">Copia</button></div>`:''}</div>`}
+function prInfoHTML(p){if(!p.pwdApp&&!p.notaPr&&!carOf(p))return '';
+  return `<div class="apnote">${carOf(p)?`<div style="margin-bottom:6px">Presa in carico con <b>${esc(carLab(p.carico))}</b>: chiudi con la stessa utenza.</div>`:''}${p.notaPr?`<b>Nota dell'ufficio</b><div style="white-space:pre-wrap">${esc(p.notaPr)}</div>`:''}${p.pwdApp?`<div${p.notaPr?' style="margin-top:8px"':''}>Password apparato: <code class="pwdapp">${esc(p.pwdApp)}</code> <button type="button" class="btn sm" data-pwcopy="${esc(p.pwdApp)}">Copia</button></div>`:''}</div>`}
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-pwcopy]');if(!b)return;e.preventDefault();const v=b.dataset.pwcopy;try{await navigator.clipboard.writeText(v);toast('Password copiata');play('tap')}catch(x){prompt('Copia la password',v)}});
 function apNoteHTML(p){const l=['ont','modem'].filter(k=>apOf(p,k));if(!l.length)return '';
   return `<div class="apnote"><b>Apparati di questa pratica</b>${l.map(k=>{const a=p[k];return `<div>${ic(k==='ont'?'ont':'wifi')} <b>${esc(apLab(k,a))}</b> · ${APM[a.m]}${apCons(a)?' · <span class="note">scansiona il seriale che consegni</span>':''}</div>`}).join('')}</div>`}
 function apMissing(p,mats){const out=[];for(const k of ['ont','modem']){const a=apOf(p,k);if(!apCons(a)||!a.id||!unitsOf(a.id).length)continue;if(!mats.some(s=>S.un.get(sk(s))?.prodottoId===a.id))out.push(apLab(k,a))}return out}
-function snapOf(id){const p=S.pr.get(id)||{};const t=tecsOf(p);return {notaPr:p.notaPr||'',rete:p.rete||'',ora:p.ora||'',rimod:Array.isArray(p.rimod)?p.rimod:[],pfsLat:p.pfsLat??null,pfsLng:p.pfsLng??null,pfsAnello:p.pfsAnello||'',tipo:p.tipo||'',committente:p.committente||'',ordine:p.ordine||'',idRisorsa:p.idRisorsa||'',indirizzo:p.indirizzo||'',telefono:p.telefono||'',pfs:p.pfs||'',permuta:p.permuta||'',splitter:p.splitter||'',ont:apOf(p,'ont')?{...p.ont,nome:apNome(p.ont)}:null,modem:apOf(p,'modem')?{...p.modem,nome:apNome(p.modem)}:null,data:p.data||'',fascia:p.fascia||'',tecnici:t,tecnicoId:t[0]||'',tecniciNomi:t.map(x=>tecName(x))}}
+function snapOf(id){const p=S.pr.get(id)||{};const t=tecsOf(p);return {notaPr:p.notaPr||'',carico:carOf(p)||null,rete:p.rete||'',ora:p.ora||'',rimod:Array.isArray(p.rimod)?p.rimod:[],pfsLat:p.pfsLat??null,pfsLng:p.pfsLng??null,pfsAnello:p.pfsAnello||'',tipo:p.tipo||'',committente:p.committente||'',ordine:p.ordine||'',idRisorsa:p.idRisorsa||'',indirizzo:p.indirizzo||'',telefono:p.telefono||'',pfs:p.pfs||'',permuta:p.permuta||'',splitter:p.splitter||'',ont:apOf(p,'ont')?{...p.ont,nome:apNome(p.ont)}:null,modem:apOf(p,'modem')?{...p.modem,nome:apNome(p.modem)}:null,data:p.data||'',fascia:p.fascia||'',tecnici:t,tecnicoId:t[0]||'',tecniciNomi:t.map(x=>tecName(x))}}
 function archItems(){
   const a=S.ar,q=a.q.trim().toLowerCase(),out=[];
   for(const [id,e] of S.es){
@@ -1953,6 +2108,8 @@ function liveStop(){LIVE.on=false;clearTimeout(LIVE.timer);
   if(LIVE.stream){LIVE.stream.getTracks().forEach(t=>t.stop());LIVE.stream=null}
   const box=$('#scanner');box.hidden=true;box.innerHTML='';
   if(LIVE.seen&&LIVE.seen.size&&!LIVE.single)toast(LIVE.seen.size===1?'1 codice nell\'elenco':LIVE.seen.size+' codici nell\'elenco',true)}
+document.addEventListener('click',e=>{const n=e.target.closest('[data-nfcadd]');if(!n)return;e.preventDefault();const k=n.dataset.nfcadd;
+  nfcStart(n,c=>{const t=$('#sb-'+k);if(!t)return;const cur=new Set(serials(k));if(!cur.has(c)){t.value=(t.value.trim()?t.value.trim()+'\n':'')+c;sbUpdate(k);toast(c+' letto')}})});
 document.addEventListener('click',e=>{const n=e.target.closest('[data-nfc]');if(n){e.preventDefault();nfcStart(n,rfNfcFound);return}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-live]');if(b){e.preventDefault();liveStart(b.dataset.live)}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&LIVE.on){e.stopPropagation();liveStop()}},true);
@@ -2062,7 +2219,7 @@ function dl(blob,name){const a=document.createElement('a');a.href=URL.createObje
 async function backupXlsx(){const X=await loadXLSX();const wb=X.utils.book_new();const stamp=today();
   const pr=[];const ids=new Set([...S.pr.keys(),...S.es.keys()]);
   for(const id of ids){const p=S.pr.get(id)||S.es.get(id)?.snap||{},e=S.es.get(id);const st=e?(ESA[e.esitoAss]?.[1]||'Completata'):(tecsOf(p).length?'Assegnata':'Da assegnare');
-    pr.push({Data:p.data||'',Fascia:p.fascia?fascia(p.fascia).a+'-'+fascia(p.fascia).b:'',Ora:p.ora||'',Tipo:normT(p.tipo)||'',Committente:p.committente||'',Rete:p.rete||'',Ordine:p.ordine||'','ID risorsa':p.idRisorsa||'',Indirizzo:p.indirizzo||'',Telefono:p.telefono||'',PFS:p.pfs||'',Permuta:e?.permuta||p.permuta||'',Splitter:e?.splitter||p.splitter||'','Nota ufficio':p.notaPr||'',Offline:p.offline?'Sì':'',RFID:e?.rfid||rfOf(id)?.codice||'',ONT:apTxt(p,'ont'),Modem:apTxt(p,'modem'),Tecnici:tecsOf(p).map(tecName).join(' + '),Stato:st,'Chiusa il':e?.completedAt?dt(e.completedAt):'',Nota:e?.nota||'','Seriali installati':(e?.materiali||[]).join(' '),Rimodulazioni:(p.rimod||[]).length,'In archivio':S.pr.has(id)?'':'sì'})}
+    pr.push({Data:p.data||'',Fascia:p.fascia?fascia(p.fascia).a+'-'+fascia(p.fascia).b:'',Ora:p.ora||'',Tipo:normT(p.tipo)||'',Committente:p.committente||'',Rete:p.rete||'',Ordine:p.ordine||'','ID risorsa':p.idRisorsa||'',Indirizzo:p.indirizzo||'',Telefono:p.telefono||'',PFS:p.pfs||'',Permuta:e?.permuta||p.permuta||'',Splitter:e?.splitter||p.splitter||'','Nota ufficio':p.notaPr||'',Offline:p.offline?'Sì':'','Presa in carico':carLab(carOf(p)),RFID:e?.rfid||rfOf(id)?.codice||'',ONT:apTxt(p,'ont'),Modem:apTxt(p,'modem'),Tecnici:tecsOf(p).map(tecName).join(' + '),Stato:st,'Chiusa il':e?.completedAt?dt(e.completedAt):'',Nota:e?.nota||'','Seriali installati':(e?.materiali||[]).join(' '),Rimodulazioni:(p.rimod||[]).length,'In archivio':S.pr.has(id)?'':'sì'})}
   pr.sort((a,b)=>String(a.Data).localeCompare(String(b.Data)));
   X.utils.book_append_sheet(wb,X.utils.json_to_sheet(pr.length?pr:[{Nota:'Nessuna pratica'}]),'Pratiche');
   const un=[...S.un.values()].map(u=>({Seriale:u.seriale,Prodotto:prodName(u.prodottoId),Committente:u.committente||'',Stato:SL[u.stato]||u.stato,Tecnico:u.tecnicoId?tecName(u.tecnicoId):'',Ordine:u.ordine||'','ID risorsa':u.idRisorsa||'',Caricato:dt(u.createdAt),Installato:dt(u.installedAt),'Scarico':u.motivoScarico||''}));
@@ -2113,19 +2270,36 @@ function bindAccess(){
     try{const old=S.tec.get(S.me)||{};await S.db.doc('tecnici/'+S.me).set({...old,nome:g('nome'),telefono:g('telefono'),ruoloRichiesto:g('ruolo')||'tecnico',richiesta:true,email:S.email||old.email||'',createdAt:old.createdAt||new Date().toISOString()});S.forceReg=false;toast('Registrazione inviata')}
     catch(x){b.disabled=false;er.textContent=x?.code==='invalid_argument'?'Non hai i permessi per registrarti: chiedi al responsabile di condividerti l\'app come Collaboratore o Editor.':errText(x)}};
 }
+const invUrl=t=>location.origin+location.pathname+'?invito='+encodeURIComponent(t);
+function invCardHTML(){if(!S.remote||!S.boss)return '';
+  return `<div class="card pf" id="invcard" style="margin-bottom:16px"><h3>${ic('plus')}Invita un collega</h3><p class="note" style="margin-top:-4px">Crei un link già con la sua email: lui apre il link, sceglie solo la password ed entra subito, senza approvazione. Il link vale ${7} giorni e si usa una volta sola.</p>
+   <form id="invf" novalidate><div class="grid2"><label class="f">Nome e cognome<input class="in" name="nome" autocomplete="off" placeholder="Es. Luca Bianchi"></label><label class="f">Email<input class="in" name="email" type="email" inputmode="email" autocapitalize="off" spellcheck="false" autocomplete="off" placeholder="nome@esempio.it"></label></div>
+   <div class="grid2"><label class="f">Telefono (facoltativo)<input class="in" name="telefono" type="tel" autocomplete="off"></label><label class="f">Ruolo<select class="in" name="ruolo">${Object.entries(RUOLI).map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select></label></div>
+   <div class="err" id="inverr"></div><div class="acts"><button class="btn yel" type="submit">${ic('plus')}Crea link d'invito</button></div></form>
+   <div id="invout"></div><div id="invlist"></div></div>`}
+function invShow(tok,nome,email,scade){const u=invUrl(tok);const txt=`Ciao ${nome.split(' ')[0]}, ti ho invitato in FiberTeam${S.cfg?.azienda?' di '+S.cfg.azienda:''}. Apri il link e scegli la tua password (l'email ${email} è già inserita): ${u}`;
+  $('#invout').innerHTML=`<div class="invbox"><b>Link per ${esc(nome)}</b><div class="mono invurl">${esc(u)}</div><div class="note">Scade il ${esc(dt(scade))}</div>
+   <div class="acts" style="margin-top:8px"><button type="button" class="btn" data-invcopy="${esc(u)}">Copia link</button><a class="btn wa" href="https://wa.me/?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">${ic('wa')}WhatsApp</a><a class="btn" href="mailto:${esc(email)}?subject=${encodeURIComponent('Invito a FiberTeam')}&body=${encodeURIComponent(txt)}">Email</a></div></div>`}
+async function invLoad(){const L=$('#invlist');if(!L||!S.remote)return;try{const r=await apiCall(S.api,'invites',{token:LS.get('fiberteam-token'),az:S.az});
+  L.innerHTML=r.items.length?`<div class="lbl" style="margin-top:14px">Inviti in attesa</div>${r.items.map(i=>`<div class="invrow"><div><b>${esc(i.nome)}</b> · ${esc(RUOLI[i.ruolo]||i.ruolo)}<div class="note">${esc(i.email)} · scade il ${esc(dt(i.scade))}</div></div><div class="acts" style="margin:0"><button type="button" class="btn sm" data-invcopy="${esc(invUrl(i.token))}">Copia link</button><button type="button" class="btn sm dng" data-invrev="${esc(i.token)}">Annulla</button></div></div>`).join('')}`:''}catch(x){}}
+document.addEventListener('submit',async e=>{if(e.target.id!=='invf')return;e.preventDefault();const fd=new FormData(e.target),g=k=>String(fd.get(k)||'').trim(),er=$('#inverr'),b=e.target.querySelector('button[type=submit]');er.textContent='';
+  if(!g('nome')){er.textContent='Scrivi il nome.';return}if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(g('email'))){er.textContent='Scrivi un\'email valida.';return}
+  b.disabled=true;try{const r=await apiCall(S.api,'invite',{token:LS.get('fiberteam-token'),az:S.az,nome:g('nome'),email:g('email'),telefono:g('telefono'),ruolo:g('ruolo')});play('ok');invShow(r.token,g('nome'),g('email').toLowerCase(),r.scade);e.target.reset();invLoad()}catch(x){er.textContent=x.message}b.disabled=false});
+document.addEventListener('click',async e=>{const c=e.target.closest('[data-invcopy]');if(c){try{await navigator.clipboard.writeText(c.dataset.invcopy);toast('Link copiato');play('tap')}catch(x){prompt('Copia il link',c.dataset.invcopy)}return}
+  const r=e.target.closest('[data-invrev]');if(r){S.modal={type:'confirm',danger:true,title:'Annullare l\'invito?',text:'Il link smette di funzionare.',ok:'Annulla invito',done:'Invito annullato',fn:async()=>{await apiCall(S.api,'inviteRevoke',{token:LS.get('fiberteam-token'),az:S.az,invito:r.dataset.invrev});invLoad()}};renderModal()}});
 function utentiHTML(){
   const t=today(),all=[...S.tec].map(([id,x])=>({id,x,r:roleInfo(id)||{ruolo:'tecnico',stato:'attesa'}}));
   const pend=all.filter(u=>u.r.stato==='attesa'),act=all.filter(u=>u.r.stato==='attivo'),off=all.filter(u=>u.r.stato!=='attesa'&&u.r.stato!=='attivo');
   const can=S.canApprove;
   const stats=id=>{let oggi=0,aperte=0,fatte=0;for(const [pid,p] of S.pr)if(tecsOf(p).includes(id)){const st=statoOf(pid,p);if(st==='fatta')fatte++;else{aperte++;if(p.data===t)oggi++}}const mat=[...S.un.values()].filter(u=>u.stato==='tecnico'&&u.tecnicoId===id).length;return `<span class="meta"><span>Oggi <b>${oggi}</b></span><span>Aperte <b>${aperte}</b></span><span>Completate <b>${fatte}</b></span><span>Materiale <b>${mat}</b></span></span>`};
   const sel=(u)=>`<select class="in" style="width:auto;min-height:36px" data-urole="${esc(u.id)}" ${can?'':'disabled'}>${Object.entries(RUOLI).map(([k,l])=>`<option value="${k}" ${u.r.ruolo===k?'selected':''}>${l}</option>`).join('')}</select>`;
-  return `<div class="ph"><div><h1>Utenti</h1><div class="sub" style="text-transform:none">${act.length} attivi · ${pend.length} da confermare</div></div></div>
+  return `<div class="ph"><div><h1>Utenti</h1><div class="sub" style="text-transform:none">${act.length} attivi · ${pend.length} da confermare</div></div></div>${invCardHTML()}
   ${invHTML()}
   ${!can?'<div class="dupw">Per confermare le registrazioni e cambiare i ruoli devi essere il proprietario dell\'app o averla condivisa come Editor.</div>':''}
   <h2 class="cond" style="font-size:24px;margin:8px 0 10px">Da confermare</h2>
   <div class="tlist" style="margin-bottom:22px">${pend.length?pend.map(u=>`<div class="trow" style="border-color:var(--wait)"><div class="nm">${esc(u.x.nome||'—')}<div class="note" style="font-weight:400">${esc(u.x.telefono||'')} · chiede: ${esc(RUOLI[u.x.ruoloRichiesto]||'Tecnico')} · ${esc(dt(u.x.createdAt))}</div></div>${sel(u)}<button class="btn sm yel" data-uok="${esc(u.id)}" ${can?'':'disabled'}>Conferma</button><button class="btn sm dng" data-uno="${esc(u.id)}" ${can?'':'disabled'}>Rifiuta</button></div>`).join(''):'<div class="empty">Nessuna registrazione in attesa.</div>'}</div>
   <h2 class="cond" style="font-size:24px;margin:8px 0 10px">Attivi</h2>
-  <div class="tlist" style="margin-bottom:22px">${S.isOwner?`<div class="trow"><div class="nm">Tu<div class="note" style="font-weight:400">Proprietario dell'app</div></div><span class="pill ok">Amministratore</span></div>`:''}${act.map(u=>`<div class="trow"><div class="nm">${esc(u.x.nome||'—')}<div class="note" style="font-weight:400">${esc(u.x.telefono||'')}${u.x.email?' · '+esc(u.x.email):''}</div></div>${u.r.ruolo==='tecnico'?stats(u.id):''}${sel(u)}${u.r.ruolo==='tecnico'?`<button class="btn sm" data-tf="${esc(u.id)}">Pratiche</button>`:''}${S.remote&&can?`<button class="btn sm" data-upw="${esc(u.id)}">Nuova password</button><button class="btn sm" data-urev="${esc(u.id)}">Disconnetti</button>`:''}<button class="btn sm dng" data-ublk="${esc(u.id)}" ${can&&u.id!==S.me?'':'disabled'}>Sospendi</button></div>`).join('')}</div>
+  <div class="tlist" style="margin-bottom:22px">${S.isOwner?`<div class="trow"><div class="nm">Tu<div class="note" style="font-weight:400">Proprietario dell'app</div></div><span class="pill ok">Amministratore</span></div>`:''}${act.map(u=>`<div class="trow"><div class="nm">${esc(u.x.nome||'—')}<div class="note" style="font-weight:400">${esc(u.x.telefono||'')}${u.x.email?' · '+esc(u.x.email):''}</div></div>${u.r.ruolo==='tecnico'?stats(u.id):''}${sel(u)}${u.r.ruolo==='tecnico'?`<button class="btn sm" data-tf="${esc(u.id)}">Pratiche</button><button class="btn sm yel" data-uass="${esc(u.id)}">${ic('box')}Assegna materiale</button>`:''}${S.remote&&can?`<button class="btn sm" data-upw="${esc(u.id)}">Nuova password</button><button class="btn sm" data-urev="${esc(u.id)}">Disconnetti</button>`:''}<button class="btn sm dng" data-ublk="${esc(u.id)}" ${can&&u.id!==S.me?'':'disabled'}>Sospendi</button></div>`).join('')}</div>
   ${off.length?`<h2 class="cond" style="font-size:24px;margin:8px 0 10px">Sospesi o rifiutati</h2><div class="tlist" style="margin-bottom:22px">${off.map(u=>`<div class="trow"><div class="nm">${esc(u.x.nome||'—')}<div class="note" style="font-weight:400">${esc(u.x.telefono||'')} · ${u.r.stato==='rifiutato'?'rifiutato':'sospeso'}</div></div>${sel(u)}<button class="btn sm" data-uok="${esc(u.id)}" ${can?'':'disabled'}>Riattiva</button>${S.isOwner?`<button class="btn sm dng" data-trm="${esc(u.id)}">Elimina</button>`:''}</div>`).join('')}</div>`:''}
   <div class="card"><h3>Come far registrare una persona</h3><ol class="steps"><li>Dal menu <b>Condividi</b> di questa app su Claude aggiungila come <b>Collaboratore</b> (Contributor) o <b>Editor</b>.</li><li>Apre il link, accede a Claude e si registra con nome, telefono e ruolo.</li><li>La trovi qui in “Da confermare”: scegli il ruolo e premi <b>Conferma</b>.</li></ol>
    <p class="note"><b>Tecnico</b>: vede solo le sue pratiche, le esegue e le chiude, e usa FiberTools. <b>Ufficio</b>: agenda, pratiche, importazione, archivio, riepilogo e magazzino. <b>Amministratore</b>: tutto, compresa la gestione degli utenti.</p></div>`;
@@ -2193,9 +2367,9 @@ const GUIDE={
  admin:[
   [null,'user','Benvenuto, amministratore','Gestisci tu la tua azienda: utenti, committenti, pratiche, magazzino e rendimenti. Vediamo da dove partire.'],
   ['impostazioni','gear','Prima cosa: i committenti','In <b>Impostazioni → Committenti</b> aggiungi le ditte per cui lavorate, ognuna con un colore: compaiono nei menu a tendina di pratiche, magazzino e RFID.<br>Qui imposti anche il nome dell\'azienda per i messaggi ai clienti e il PIN dei telefoni.'],
-  ['tecnici','users','La tua squadra','In <b>Utenti</b>:<ul><li>manda il <b>link con il codice azienda</b>: i colleghi si registrano e tu li confermi;</li><li>oppure <b>crea tu l\'account</b> e consegni email e password.</li></ul>Ruoli: <b>Tecnico</b>, <b>Back office</b> (tutto tranne i rendimenti), <b>Ufficio</b>, <b>Magazziniere</b>, <b>Amministratore</b>.'],
+  ['tecnici','users','La tua squadra','In <b>Utenti</b>:<ul><li><b>Invita un collega</b>: crei un link con la sua email e il ruolo, lui sceglie solo la password ed è dentro;</li><li>oppure manda il <b>link con il codice azienda</b> e confermi tu chi si registra;</li><li>oppure <b>crei tu l\'account</b> e consegni email e password.</li></ul>Ruoli: <b>Tecnico</b>, <b>Back office</b> (tutto tranne i rendimenti), <b>Ufficio</b>, <b>Magazziniere</b>, <b>Amministratore</b>.'],
   ['nuova','plus','Creare le pratiche','In <b>Nuova pratica</b> scegli Delivery o Assurance, committente, rete, ordine, indirizzo e PFS (vedi subito l\'anteprima), giorno, fascia e tecnici.<br>Hai molte pratiche? Usa <b>Importa da Excel</b> o <b>Compila da foto</b>.'],
-  ['agenda','cal','Agenda e assegnazioni','In <b>Agenda</b> controlli ogni giorno cosa è da assegnare, assegnato o completato. Filtri per committente, tecnico e stato; dalla pratica assegni, rimoduli o modifichi.'],
+  ['agenda','cal','Agenda e assegnazioni','In <b>Agenda</b> controlli ogni giorno cosa è da assegnare, assegnato o completato: l\'orario diventa verde, rosso o giallo in base all\'esito.<ul><li><b>Tieni premuto</b> su una pratica per selezionarne più insieme e assegnarle a un tecnico.</li><li><b>Presa in carico</b>: segni con quale utenza del portale del committente l\'hai presa.</li></ul>'],
   ['magazzino','box','Magazzino a seriali','<ul><li><b>Carica</b>: scansioni i seriali per committente e prodotto.</li><li><b>Assegna ai tecnici</b> il materiale che portano via.</li><li><b>Rientro</b> e <b>Scarico</b> per resi e guasti.</li><li><b>Scorta minima</b>: l\'app ti avvisa quando manca materiale.</li></ul>'],
   ['report','chart','Riepilogo e rendimenti','In <b>Riepilogo</b> vedi pratiche chiuse per tecnico e committente, percentuale di Assurance positive, rimodulazioni e materiale installato. In <b>Archivio</b> ritrovi tutte le pratiche chiuse.<br>La guida si riapre con il tasto <b>?</b> in alto.']],
  ufficio:[
@@ -2325,6 +2499,23 @@ function waitServer(){return new Promise(res=>{
     if(!/^https:\/\/script\.google(usercontent)?\.com\//.test(u)){er.textContent='L\'indirizzo deve iniziare con https://script.google.com/';return}
     er.textContent='Verifica…';try{const r=await fetch(u);const j=await r.json();if(j.app!=='FiberTeam')throw 0}catch(x){er.textContent='Non risponde come server FiberTeam: controlla l\'indirizzo e che il deployment sia aperto a «Chiunque».';return}
     LS.set('fiberteam-api',u);res(u)}})}
+function waitInvite(api,tok){return new Promise(async res=>{
+  setAuth(true);$('#tabs').innerHTML='';$('#who').textContent='Invito';
+  $('#main').innerHTML=`<div class="authcard">${authHead('Invito')}<p class="note" style="text-align:center">Controllo l'invito…</p></div>`;
+  let info;try{info=await apiCall(api,'inviteInfo',{token:tok})}catch(x){history.replaceState(null,'',location.pathname);res({fail:x.message});return}
+  $('#main').innerHTML=`<form class="authcard" id="invlf" novalidate>${authHead('Sei stato invitato')}
+   <h3 style="text-align:center">Ciao ${esc((info.nome||'').split(' ')[0]||'')}</h3><p class="note" style="text-align:center;margin-top:-4px">Entri in <b>${esc(info.azNome||'FiberTeam')}</b> come <b>${esc(RUOLI[info.ruolo]||'Tecnico')}</b>. Scegli la tua password e sei dentro.</p>
+   <label class="f">Email<input class="in" name="email" type="email" value="${esc(info.email)}" readonly autocomplete="username" style="opacity:.8"></label>
+   <label class="f">Scegli una password<input class="in" name="password" type="password" autocomplete="new-password" placeholder="Almeno 6 caratteri"></label>
+   <label class="f">Ripeti la password<input class="in" name="password2" type="password" autocomplete="new-password"></label>
+   <div class="err" id="invlerr"></div><button class="btn yel" type="submit" id="invgo">Entra in FiberTeam</button>
+   <p class="authfoot"><button type="button" class="lnk" id="invhave" style="font-size:13px">Ho già un account: accedi</button></p></form>`;
+  $('#invhave').onclick=()=>{history.replaceState(null,'',location.pathname);res({fail:''})};
+  $('#invlf').onsubmit=async e=>{e.preventDefault();const fd=new FormData(e.target),pw=String(fd.get('password')||''),er=$('#invlerr');er.textContent='';
+    if(pw.length<6){er.textContent='La password deve avere almeno 6 caratteri.';return}if(pw!==String(fd.get('password2')||'')){er.textContent='Le due password non coincidono.';return}
+    const b=$('#invgo');b.disabled=true;b.textContent='Attendi…';
+    try{const r=await apiCall(api,'register',{invito:tok,email:info.email,password:pw});LS.set('fiberteam-token',r.token);history.replaceState(null,'',location.pathname);play('ok');res({token:r.token})}
+    catch(x){er.textContent=x.message==='Failed to fetch'?'Impossibile raggiungere il server: controlla la connessione.':x.message;b.disabled=false;b.textContent='Entra in FiberTeam'}}})}
 function waitLogin(api,msg){return new Promise(res=>{
   setAuth(true);$('#tabs').innerHTML='';$('#who').textContent='Accesso';
   $('#main').innerHTML=loginHTML(api,msg);let mode='login';const f=$('#loginf');
@@ -2347,6 +2538,7 @@ const isNetErr=x=>!navigator.onLine||x instanceof TypeError||/fetch|network|rete
 const PENDING_URL={};
 async function remoteClaude(api){
   S.remote=true;S.api=api;S.az=LS.get('fiberteam-az')||'';let token=LS.get('fiberteam-token'),me=null,msg='',offlineStart=false;
+  {const invT=new URLSearchParams(location.search).get('invito');if(invT){const r=await waitInvite(api,invT);if(r.token)token=r.token;else if(r.fail)msg=r.fail}}
   for(;;){
     if(!token)token=await waitLogin(api,msg);
     try{me=await apiCall(api,'me',{token,az:S.az});IDB.set('me',{token,me});break}
@@ -2366,7 +2558,7 @@ async function remoteClaude(api){
   const colOf=p=>p.split('/').slice(0,-1).join('/');
   const snap=c=>{const n=c.split('/').length+1;const out=[];for(const [k,v] of docs)if(k.startsWith(c+'/')&&k.split('/').length===n)out.push({id:k.split('/').pop(),exists:true,data:()=>v,metadata:{fromCache:false,hasPendingWrites:false}});return{docs:out.sort((a,b)=>a.id<b.id?-1:1),metadata:{fromCache:false,hasPendingWrites:false}}};
   const notify=cols=>subs.forEach(([c,f])=>{if(!cols||cols.has(c))try{f(snap(c))}catch(e){}});
-  let saveT=null;const saveCache=()=>{clearTimeout(saveT);saveT=setTimeout(()=>IDB.set(CK,{since,docs:[...docs]}),400)};
+  let saveT=null;const saveCache=()=>{clearTimeout(saveT);saveT=setTimeout(()=>IDB.set(CK,{since,docs:[...docs],scope:2}),400)};
   // coda delle operazioni fatte senza rete
   let outbox=(await IDB.get('outbox:'+me.id+':'+(me.az||'')))||{ops:[],blobs:[],map:{}};
   const saveOut=()=>{IDB.set('outbox:'+me.id+':'+(me.az||''),outbox);netUI()};
@@ -2374,7 +2566,8 @@ async function remoteClaude(api){
     if(!navigator.onLine||S.netErr){b.innerHTML=`<div class="wrap"><div class="netb off">${ic('box')}<b>Senza rete</b><span>Puoi continuare a lavorare: ${n?n+' operazioni in attesa, partono':'le modifiche partono'} da sole quando torna il segnale.</span></div></div>`}
     else if(n){b.innerHTML=`<div class="wrap"><div class="netb">${ic('box')}<b>Invio in corso</b><span>${n} operazioni in attesa…</span></div></div>`}else b.innerHTML=''};
   S.netUI=netUI;
-  async function sync(){if(syncing)return syncing;syncing=(async()=>{try{const r=await call('sync',{since});const cols=new Set();
+  async function sync(){if(syncing)return syncing;syncing=(async()=>{try{const full=!since;const r=await call('sync',{since});const cols=new Set();
+      if(full&&r.docs.length){docs.clear();for(const o of outbox.ops)applyLocal(o)}
       for(const [p,j] of r.docs){cols.add(colOf(p));if(j==null)docs.delete(p);else try{docs.set(p,JSON.parse(j))}catch(e){}}
       // le modifiche ancora in coda restano visibili finché non partono
       for(const o of outbox.ops)applyLocal(o,cols);
@@ -2408,7 +2601,7 @@ async function remoteClaude(api){
     onSnapshot:f=>{const e=[p,f];subs.push(e);if(synced)setTimeout(()=>f(snap(p)),0);return()=>{const i=subs.indexOf(e);if(i>=0)subs.splice(i,1)}}});
   // avvio: prima i dati salvati sul dispositivo, poi il server
   const cached=await IDB.get(CK);
-  if(cached&&cached.docs){for(const [k,v] of cached.docs)docs.set(k,v);since=cached.since||0;synced=true}
+  if(cached&&cached.docs){for(const [k,v] of cached.docs)docs.set(k,v);since=cached.scope===2?(cached.since||0):0;synced=true}
   for(const o of outbox.ops)applyLocal(o);if(outbox.ops.length&&offlineStart)synced=true;
   if(offlineStart){S.netErr=true}else{const pr=sync();if(!synced)await pr}
   setInterval(()=>{if(document.visibilityState!=='hidden'){sync();drain()}},12000);
@@ -2460,7 +2653,7 @@ function sub(path,key,map){
   },e=>{clearTimeout(t);S.loaded[key]=true;S.err=e?.code||'err';live()});
 }
 (async()=>{
-  let api=new URLSearchParams(location.search).get('api');if(api){LS.set('fiberteam-api',api);history.replaceState(null,'',location.pathname+location.hash)}
+  let api=new URLSearchParams(location.search).get('api');if(api){LS.set('fiberteam-api',api);const sp=new URLSearchParams(location.search);sp.delete('api');history.replaceState(null,'',location.pathname+(sp.toString()?'?'+sp:'')+location.hash)}
   api=(window.FIBERTEAM_API||'').trim()||LS.get('fiberteam-api')||'';
   const inClaude=!!(window.claude&&typeof window.claude.use==='function');S.inClaude=inClaude;
   const wantLocal=new URLSearchParams(location.search).has('locale');

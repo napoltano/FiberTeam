@@ -11,7 +11,7 @@
  *     Esegui come: Me · Chi ha accesso: Chiunque → Esegui il deployment.
  *  5. Copia l'URL che finisce con /exec e incollalo in FiberTeam.
  */
-const VERSION = 7;
+const VERSION = 8;
 const BACKUP_KEEP = 12;     // backup mensili conservati su Drive
 const ARCHIVE_DAYS = 365;   // pratiche chiuse da più di un anno vanno nello Storico
 const TOMBSTONE_DAYS = 45; // righe eliminate tenute per avvisare i dispositivi, poi tolte
@@ -55,11 +55,21 @@ function utenti_() {
 }
 const sessioni_ = () => sh_('Sessioni', ['TOKEN', 'ID', 'SCADE']);
 const aziende_ = () => sh_('Aziende', ['ID', 'NOME', 'CODICE', 'ATTIVA', 'CREATA', 'NOTE']);
+/* inviti: link con email, nome e ruolo già decisi dall'amministratore dell'azienda */
+const inviti_ = () => sh_('Inviti', ['TOKEN', 'EMAIL', 'NOME', 'TELEFONO', 'RUOLO', 'CREATO', 'SCADE', 'USATO', 'DA', 'AZIENDA']);
+const INVITE_DAYS = 7;
+function findInvite_(token) {
+  const s = inviti_(), n = s.getLastRow(); if (n < 2 || !token) return null;
+  const v = s.getRange(2, 1, n - 1, 10).getValues();
+  for (let i = 0; i < v.length; i++) if (v[i][0] === token) return { row: i + 2, token: v[i][0], email: v[i][1], nome: v[i][2], telefono: v[i][3], ruolo: v[i][4], creato: v[i][5], scade: v[i][6], usato: v[i][7], da: v[i][8], az: String(v[i][9] || '') };
+  return null;
+}
+const inviteOk_ = inv => { if (!inv || inv.usato || !(Date.parse(inv.scade) > Date.now())) return false; const a = azById_(inv.az); return !!(a && a.attiva); };
 const cache_ = () => CacheService.getScriptCache();
 const props_ = () => PropertiesService.getScriptProperties();
 
 function setup() {
-  utenti_(); sessioni_(); aziende_();
+  utenti_(); sessioni_(); aziende_(); inviti_();
   folder_(); photos_(); backups_();
   return 'FiberTeam pronto';
 }
@@ -201,6 +211,19 @@ function canWrite_(path, id, role) {
   if (role.ruolo === 'magazziniere') return ['prodotti', 'unita', 'rfid'].indexOf(col) >= 0;
   return ['pratiche', 'esiti', 'unita', 'rfid'].indexOf(col) >= 0;
 }
+/* il tecnico vede e modifica solo le pratiche assegnate a lui (e le loro chiusure) */
+const isTec_ = role => role.attivo && ['admin', 'ufficio', 'backoffice', 'magazziniere'].indexOf(role.ruolo) < 0;
+function assigned_(json, id) {
+  try { const p = JSON.parse(json || '{}'); return (Array.isArray(p.tecnici) && p.tecnici.indexOf(id) >= 0) || p.tecnicoId === id; } catch (e) { return false; }
+}
+function myPratiche_(all, id) {
+  const mine = {}; all.forEach(r => { const p = String(r[0]); if (p.indexOf('pratiche/') === 0 && !r[3] && assigned_(r[1], id)) mine[p.slice(9)] = true; }); return mine;
+}
+function tecSees_(path, mine) {
+  const p = String(path).split('/');
+  if (p[0] === 'pratiche' || p[0] === 'esiti') return !!mine[p[1]];
+  return true;
+}
 function canRead_(path, id, role) {
   if (role.attivo) return true;
   const p = String(path).split('/');
@@ -232,10 +255,19 @@ const API = {
   ping: () => ({ ok: true, version: VERSION }),
 
   register(b) {
-    const email = norm_(b.email), pw = String(b.password || '');
+    const inv = b.invito ? findInvite_(String(b.invito)) : null;
+    if (b.invito && !inviteOk_(inv)) throw new Error('Questo invito è scaduto o è già stato usato: chiedine uno nuovo al responsabile.');
+    const email = inv ? norm_(inv.email) : norm_(b.email), pw = String(b.password || '');
     const lock = LockService.getScriptLock(); lock.waitLock(20000);
     try {
       let az = '';
+      if (inv) {
+        const id = newUser_(email, pw, inv.az), at = new Date().toISOString();
+        inviti_().getRange(inv.row, 8).setValue(at + ' · ' + id);
+        putDocs_(inv.az, [['ruoli/' + id, { ruolo: RUOLI_.indexOf(inv.ruolo) >= 0 ? inv.ruolo : 'tecnico', stato: 'attivo', invitatoDa: inv.da || '', at: at }],
+                          ['tecnici/' + id, { nome: inv.nome || '', telefono: inv.telefono || '', email: email, createdAt: at }]]);
+        return { token: newSession_(id), id: id };
+      }
       if (owner_()) {
         const cod = String(b.codice || '').trim().toUpperCase();
         if (!cod) throw new Error('Inserisci il codice azienda che ti ha dato il tuo responsabile.');
@@ -268,6 +300,37 @@ const API = {
   me(b) {
     const c = ctx_(b), u = userById_(c.id), a = c.az ? azById_(c.az) : null;
     return { id: c.id, email: u ? u.email : '', owner: c.sup && !!c.az, super: c.sup, az: c.az, azNome: a ? a.nome : '', codice: a && isAdmin_(c) ? a.codice : '', ruolo: c.role.ruolo, attivo: c.role.attivo };
+  },
+
+  invite(b) {
+    const c = ctx_(b); needAz_(c); if (!isAdmin_(c)) throw new Error('Solo l\'amministratore può invitare');
+    const email = norm_(b.email), nome = String(b.nome || '').trim().slice(0, 80), tel = String(b.telefono || '').trim().slice(0, 30);
+    const ruolo = RUOLI_.indexOf(b.ruolo) >= 0 ? b.ruolo : 'tecnico';
+    if (!okEmail_(email)) throw new Error('Email non valida');
+    if (!nome) throw new Error('Scrivi il nome');
+    if (findUser_(email)) throw new Error('Esiste già un account con questa email');
+    const token = Utilities.getUuid().replace(/-/g, '') + Utilities.getUuid().replace(/-/g, '').slice(0, 8);
+    const now = new Date(), exp = new Date(now.getTime() + INVITE_DAYS * 864e5);
+    inviti_().appendRow([token, email, nome, tel, ruolo, now.toISOString(), exp.toISOString(), '', c.id, c.az]);
+    return { token: token, scade: exp.toISOString() };
+  },
+  invites(b) {
+    const c = ctx_(b); if (!c.az || !isAdmin_(c)) return { items: [] };
+    const s = inviti_(), n = s.getLastRow(); if (n < 2) return { items: [] };
+    const items = s.getRange(2, 1, n - 1, 10).getValues().filter(v => v[0] && !v[7] && String(v[9]) === c.az && Date.parse(v[6]) > Date.now())
+      .map(v => ({ token: v[0], email: v[1], nome: v[2], ruolo: v[4], creato: v[5], scade: v[6] }));
+    return { items: items.reverse() };
+  },
+  inviteRevoke(b) {
+    const c = ctx_(b); needAz_(c); if (!isAdmin_(c)) throw new Error('Non autorizzato');
+    const inv = findInvite_(String(b.invito || '')); if (!inv || inv.az !== c.az) throw new Error('Invito non trovato');
+    inviti_().getRange(inv.row, 8).setValue('revocato ' + new Date().toISOString()); return { ok: true };
+  },
+  inviteInfo(b) {
+    const inv = findInvite_(String(b.token || ''));
+    if (!inviteOk_(inv)) throw new Error('Questo invito è scaduto o è già stato usato: chiedine uno nuovo al responsabile.');
+    const a = azById_(inv.az);
+    return { email: inv.email, nome: inv.nome, ruolo: inv.ruolo, azNome: a ? a.nome : '' };
   },
 
   /* --- gestore: aziende --- */
@@ -350,10 +413,16 @@ const API = {
     if (n > 1) {
       const times = s.getRange(2, 3, n - 1, 1).getValues();
       const idx = []; times.forEach((t, i) => { if (Number(t[0]) > since) idx.push(i); });
-      let rows;
-      if (idx.length > 150 || !since) { const all = s.getRange(2, 1, n - 1, 4).getValues(); rows = idx.map(i => all[i]); }
+      let rows, mine = null;
+      const tec = isTec_(role);
+      if (idx.length > 150 || !since || tec) { const all = s.getRange(2, 1, n - 1, 4).getValues(); rows = idx.map(i => all[i]); if (tec) mine = myPratiche_(all, id); }
       else rows = idx.map(i => s.getRange(i + 2, 1, 1, 4).getValues()[0]);
-      for (const r of rows) { if (!canRead_(r[0], id, role)) continue; if (!since && r[3]) continue; docs.push([r[0], r[3] ? null : r[1]]); }
+      for (const r of rows) {
+        if (!canRead_(r[0], id, role)) continue;
+        // pratica di un altro (o non più sua): al telefono arriva come cancellata
+        if (mine && !tecSees_(r[0], mine)) { if (since) docs.push([r[0], null]); continue; }
+        if (!since && r[3]) continue; docs.push([r[0], r[3] ? null : r[1]]);
+      }
     }
     return Object.assign({ now: now - 8000, docs: docs }, base);
   },
@@ -370,6 +439,13 @@ const API = {
       for (const op of ops) {
         const path = String(op.path || '');
         if (!canWrite_(path, id, role)) { errors.push(path); continue; }
+        if (isTec_(role)) {
+          const pp = path.split('/');
+          if (pp[0] === 'pratiche' || pp[0] === 'esiti') {
+            const pi = idx['pratiche/' + pp[1]];
+            if (pi == null || rows[pi][3] || !assigned_(rows[pi][1], id)) { errors.push(path); continue; }
+          }
+        }
         let i = idx[path], cur = i != null && !rows[i][3] ? JSON.parse(rows[i][1] || '{}') : null;
         let json = '', del = '';
         if (op.op === 'delete') { del = '1'; }
